@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-13T22:20:50.068Z",
+  "generatedAt": "2026-12-14T14:56:57.077Z",
   "repositoryCount": 123,
   "pageCount": 74,
   "pages": {
@@ -347,7 +347,7 @@
     "waypoint_drift_los_goal_time_sim": {
       "url": "https://temesotejam.github.io/waypoint_drift_los_goal_time_sim/",
       "source": "github-pages",
-      "status": 206
+      "status": 200
     },
     "waypoint_tuijyuu": {
       "url": "https://temesotejam.github.io/waypoint_tuijyuu/",
