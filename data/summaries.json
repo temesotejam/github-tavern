@@ -1,23 +1,23 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-17T22:15:56.099Z",
+  "generatedAt": "2026-12-18T05:38:11.311Z",
   "repositories": {
     "github-tavern": {
       "title": "公開リポジトリ探索酒場",
-      "summary": "公開GitHubリポジトリを検索・閲覧する個人ポータル。名前や説明、Topics、言語を横断検索でき、Copilotによる日本語要約やREADMEからの暫定説明もカード上で確認できます。",
-      "detail": "こいつは、temesotejamが公開しているGitHubリポジトリを、無機質な一覧ではなく酒場の記録のように探す個人ポータルだ。中ではGitHub APIから公開リポジトリを取得し、名前や説明、Topics、言語、Copilot要約を横断検索して、技術領域でも絞り込める。カードを選べば概要が開き、解析済みならREADMEや設定、構成などを根拠にした日本語説明が出る。未解析のものにはREADMEから短い暫定説明を作り、Actions経由のCopilot CLIが6時間ごとに更新分を処理する仕組みだ。定期処理は一度に最大8件で、Private Repositoryや書き込み操作は扱わない。静的なGitHub Pagesで動かす設計だな。",
-      "closingRemark": "6時間ごとに更新を見張り、定期便は8件まで。酒場の帳簿にしては、ずいぶん几帳面な番頭だな。",
+      "summary": "temesotejamが公開しているGitHubリポジトリを、酒場風の画面から検索・閲覧する個人ポータル。リポジトリ情報を横断検索でき、CopilotがREADMEや設定をもとに作る日本語説明も確認できます。",
+      "detail": "こいつは、temesotejamが公開しているGitHubリポジトリを、古い情報端末を思わせる画面から探して閲覧する個人ポータルだ。中ではGitHub APIから公開リポジトリを取得し、名前や説明、Topics、言語、Copilot要約をまとめて検索できるようにしてる。カードを選べば概要や技術情報を確認でき、まだCopilot解析がないものにはREADMEから短い暫定説明を出す仕組みもある。説明データはGitHub Actionsが6時間ごとに確認し、更新のあったリポジトリをCopilot CLIで解析して保存する。サイト自体はGitHub Pagesで静的に動き、Private Repositoryやリポジトリへの書き込み操作は対象外ってわけだ。",
+      "closingRemark": "定期解析は一度に最大8件。酒場の帳簿も、急がず更新する流儀らしい。",
       "features": [
-        "公開リポジトリをGitHub APIから自動取得",
-        "名前・説明・Topics・言語・要約を横断検索",
-        "技術領域による簡易分類とカード上での概要表示",
-        "Copilot CLIで更新分の日本語要約を定期生成",
-        "未解析リポジトリはREADMEから暫定説明を表示"
+        "公開リポジトリをGitHub APIから取得",
+        "名前・説明・Topics・言語・Copilot要約を横断検索",
+        "技術領域ごとの簡易分類とカード形式の詳細表示",
+        "READMEから未解析リポジトリの暫定説明を表示",
+        "更新されたリポジトリの説明を定期的に自動生成"
       ],
       "technologies": [
         "JavaScript",
-        "CSS",
         "HTML",
+        "CSS",
         "GitHub API",
         "GitHub Actions",
         "GitHub Copilot CLI",
@@ -26,19 +26,19 @@
       "categories": [
         "Web・ツール",
         "GitHub",
-        "検索・閲覧",
-        "AI要約"
+        "リポジトリ検索",
+        "静的サイト"
       ],
       "status": "ツール",
       "confidence": "high",
       "summaryStyleVersion": "keeper-spoken-v5-individual-closing",
       "sourceRepositoryId": 1356723072,
-      "sourcePushedAt": "2026-12-17T13:29:00Z",
+      "sourcePushedAt": "2026-12-17T22:15:57Z",
       "sourceDefaultBranch": "main",
       "sourceMetadata": {
         "repositoryId": 1356723072,
         "name": "github-tavern",
-        "pushedAt": "2026-12-17T13:29:00Z",
+        "pushedAt": "2026-12-17T22:15:57Z",
         "description": "",
         "topics": [],
         "homepage": "",
@@ -48,8 +48,8 @@
         "fork": false,
         "language": "JavaScript"
       },
-      "sourceFingerprint": "3bd865d921417613391f61fadd4989d731d3ebbb0d14702ef9aaee808ec0b9f9",
-      "generatedAt": "2026-12-17T22:15:56.099Z"
+      "sourceFingerprint": "ea8b4a091bc46261c57a141d29321d06e48725bc763a99d1072defd72d3cbba9",
+      "generatedAt": "2026-12-18T05:38:11.310Z"
     },
     "semicircle-decay-sim": {
       "title": "足裏形状付きロッキング解析",
@@ -5091,43 +5091,42 @@
       "generatedAt": "2026-10-24T04:47:37.319Z"
     },
     "2026_10_24": {
-      "title": "現実ニュースで迷宮を作る探索ゲーム",
-      "summary": "現実の現象や公開ニュースを題材に、形が変わる迷宮を一人で探索するブラウザゲームだ。ターン制の戦闘や仲間化、空腹、ニュース由来の種を組み込みながら調査を進められる。",
-      "detail": "こいつは、現実の現象や小さなニュースをゲーム内の迷宮へ変える一人用探索ゲームだ。矢印キーやWASD、画面の方向ボタンで移動し、プレイヤーの行動ごとに仲間と敵も動くターン制を採用している。GitHub Actionsが6時間ごとに地域・環境・交通・科学の公開RSSを収集し、見出しや配信元、日時、出典だけをdata/news.jsonへ保存する構成だ。迷宮では敵を倒して最大3体まで仲間にでき、現実地点の記事を選ぶことで階の関連タイプや強さを変えられる。本文が確認済みなのか賛否を示す仕組みではなく、公開された情報を探索要素へ落とし込むのが特徴だ。ブラウザ上で動き、フェッチ失敗時には直前のニュースデータを残すため、ゲーム全体が壊れにくい作りになっている。",
-      "closingRemark": "迷宮を進める行動がニュースの扱い方を変える。記事本文は複製せず、見出しだけを敵と階の素材にするのがこのゲームの覚悟だ。",
+      "title": "現象救助隊：ニュース迷宮",
+      "summary": "現実の現象やニュースをもとに、毎回姿の変わる迷宮を探索する一人用ゲーム。仲間や敵とターン制で行動し、実際の記事の見出しを手がかりに3階からの脱出を目指します。",
+      "detail": "こいつは、現実の現象や小さなニュースを材料に、毎回姿の変わる迷宮を進む一人用の探索ゲームだ。中では、移動や攻撃のたびに仲間と敵も動き、「観測」した敵を仲間にしたり、食料や救護メモで持ちこたえたりしながら、3階からの脱出を目指してる。入力したニュースは次の迷宮の色や出現する現象、観測ノートに反映され、各階にはRSS記事の見出し・配信元・日時・出典を示す現実地点も現れる。そこでの選択は次の階の敵の種類や強さに影響するが、記事への賛否を表すものじゃない。地域・環境・交通・科学のニュースはGitHub Actionsで6時間ごとに集め、事件や事故などの見出しは除外する仕組みだ。記事本文を保持せず、内容を確認済みとも扱わない線引きがある。",
+      "closingRemark": "記事を迷宮に連れてくるが、本文まで読んだふりはしない。その線引きも、この救助隊の装備ってわけだな。",
       "features": [
-        "ターンごとにプレイヤー、仲間、敵が行動する戦闘",
-        "現象やニュースから迷宮の形や出現要素を生成",
-        "最大3体までの敵を仲間にできる観測システム",
-        "現実地点からニュース見出しと出典を確認できる",
-        "公開RSSをGitHub Actionsで定期収集"
+        "入力ニュースが次の迷宮の色・現象・観測ノートに反映される",
+        "仲間と敵がプレイヤーの行動ごとに動くターン制探索",
+        "「観測」した敵は最大3体まで仲間になる",
+        "実際の記事の見出し・配信元・日時・出典を現実地点で確認できる",
+        "公開ニュースを6時間ごとに収集し、事件・事故などの見出しを除外"
       ],
       "technologies": [
         "JavaScript",
         "HTML",
         "CSS",
-        "Canvas",
-        "GitHub Actions",
+        "Canvas API",
         "RSS",
-        "JSON",
+        "GitHub Actions",
         "GitHub Pages"
       ],
       "categories": [
-        "ブラウザゲーム",
-        "ローグライク",
-        "ニュース",
-        "試作"
+        "一人用ゲーム",
+        "ダンジョン探索",
+        "ニュース連動",
+        "ターン制RPG"
       ],
-      "status": "試作",
+      "status": "完成品",
       "confidence": "high",
       "summaryStyleVersion": "keeper-spoken-v5-individual-closing",
       "sourceRepositoryId": 1431824671,
-      "sourcePushedAt": "2026-12-17T21:59:47Z",
+      "sourcePushedAt": "2026-12-18T05:13:20Z",
       "sourceDefaultBranch": "main",
       "sourceMetadata": {
         "repositoryId": 1431824671,
         "name": "2026_10_24",
-        "pushedAt": "2026-12-17T21:59:47Z",
+        "pushedAt": "2026-12-18T05:13:20Z",
         "description": "",
         "topics": [],
         "homepage": "",
@@ -5137,8 +5136,8 @@
         "fork": false,
         "language": "JavaScript"
       },
-      "sourceFingerprint": "fab56f8659ecef8425a06232e53491aea4f7960f8efaae4c2429dfc3c0e1962f",
-      "generatedAt": "2026-12-17T22:15:16.110Z"
+      "sourceFingerprint": "c54f3be717205e2d7db44a54bc8b2666495d7a48cd1f0d36642ad2bfadbed102",
+      "generatedAt": "2026-12-18T05:37:31.152Z"
     },
     "2026_10_24_2": {
       "title": "協調実験つきボクセルサバイバル",
@@ -5387,42 +5386,41 @@
       "generatedAt": "2026-10-30T06:00:51.432Z"
     },
     "github-ai-researcher": {
-      "title": "公開リポジトリAI調査員",
-      "summary": "公開リポジトリを横断してREADMEや構成、代表的なコードを調べ、技術プロフィールや再利用候補、新しい開発テーマを提案する調査ツール。結果は根拠ファイル付きのレポートと検索・比較できるGitHub Pagesのダッシュボードにまとめ、更新があった分だけ定期分析する。",
-      "detail": "こいつは、temesotejamが公開しているGitHubリポジトリを横断して、過去の実装を次の研究や開発につなげるためのAI調査ツールだ。中では公開GitHub APIから一覧や構成を取り、公開Raw URLのREADME・設定・代表的なソースをサイズと件数を絞って集め、技術プロフィールや再利用候補、組み合わせ案を根拠ファイルと一緒に記録してる。結果は日付別MarkdownレポートとJSONデータに蓄積され、Pagesの画面で検索、絞り込み、最大3件の比較ができるほか、109件を結ぶKnowledge Graphも見られる。Actionsで毎日確認し、更新分だけ分析する仕組みで、手動実行や既存プロフィールの再解析にも対応する。調査対象は公開リポジトリのみで読み取り専用、収集したコードも実行しないから、提案は根拠を確かめてから使うのが筋だな。",
-      "closingRemark": "109件を線で結んでも、コードは一行も実行しない。慎重な研究員らしい線引きだな。",
+      "title": "公開リポジトリAI横断研究",
+      "summary": "GitHub上の所有者公開リポジトリを横断して調べ、技術や再利用できる実装、新しい研究テーマを提案するツール。分析結果は根拠ファイル付きのプロフィールやレポートにまとめ、検索・比較できるPagesダッシュボードにも反映します。",
+      "detail": "こいつは、temesotejamが所有する公開リポジトリを横断して、過去の実装や技術を次の研究・開発に生かすためのAI研究員だ。中ではGitHub APIや公開Raw URLからREADME、構成、設定、代表的なソースをサイズと件数を絞って集め、リポジトリごとの技術プロフィールと横断分析レポートを作ってる。提案には根拠ファイルを添え、GitHub Pagesの画面では検索や条件での絞り込み、最大3件の比較、109件の要素を結ぶKnowledge Graphを使って結果をたどれる。Actionsから手動実行できるほか、毎日更新を確認し、変更がない日は分析やデータ更新を省く仕組みだ。ただし、調査先は公開リポジトリだけで、元リポジトリのコード変更やIssue・Pull Request作成は行わない。AIの提案にも誤りはあり得るから、実験に移る前に根拠を確かめる必要があるな。",
+      "closingRemark": "公開コードは読むが実行せず、提案は根拠付きで保管する。研究員としては、ずいぶん慎重な仕事ぶりだな。",
       "features": [
-        "公開リポジトリの技術プロフィールと再利用候補を分析",
-        "根拠ファイル付きの横断分析レポートを蓄積",
-        "ダッシュボードで検索、絞り込み、最大3件の比較が可能",
-        "Knowledge Graphでリポジトリや技術、テーマのつながりを表示",
-        "更新分を定期分析し、手動実行や既存プロフィールの再解析にも対応"
+        "公開リポジトリだけを読み取り、コードは実行しない",
+        "技術プロフィールと根拠付きの横断分析レポートを生成",
+        "GitHub Pagesで検索・絞り込み・最大3件の比較が可能",
+        "109件の要素を結ぶKnowledge Graphを搭載",
+        "更新がない日は分析とデータ書き換えをスキップ"
       ],
       "technologies": [
         "JavaScript",
         "GitHub Actions",
+        "GitHub Pages",
         "GitHub API",
         "GitHub Copilot CLI",
-        "GitHub Pages",
-        "Markdown",
-        "JSON"
+        "Markdown"
       ],
       "categories": [
-        "AI研究",
+        "AI研究支援",
+        "GitHub自動化",
         "リポジトリ分析",
-        "GitHub Actions",
         "ダッシュボード"
       ],
       "status": "ツール",
       "confidence": "high",
       "summaryStyleVersion": "keeper-spoken-v5-individual-closing",
       "sourceRepositoryId": 1441487171,
-      "sourcePushedAt": "2026-12-17T00:32:35Z",
+      "sourcePushedAt": "2026-12-17T22:26:07Z",
       "sourceDefaultBranch": "main",
       "sourceMetadata": {
         "repositoryId": 1441487171,
         "name": "github-ai-researcher",
-        "pushedAt": "2026-12-17T00:32:35Z",
+        "pushedAt": "2026-12-17T22:26:07Z",
         "description": "",
         "topics": [],
         "homepage": "",
@@ -5432,8 +5430,8 @@
         "fork": false,
         "language": "JavaScript"
       },
-      "sourceFingerprint": "4c56f8a0f7ac97825e9906a145d6fe6428e6c1e958f0ff1165d21beff283cbf8",
-      "generatedAt": "2026-12-17T06:08:05.827Z"
+      "sourceFingerprint": "0bcf8bf69e553da62b2d3be9e6439cb9c2a61549d1b300c21434b34804138793",
+      "generatedAt": "2026-12-18T05:38:02.554Z"
     },
     "personal-browser-os": {
       "title": "ブラウザー内の個人デスクトップ",
@@ -5585,43 +5583,43 @@
       "generatedAt": "2026-12-14T14:30:50.753Z"
     },
     "layer-workbench": {
-      "title": "ブラウザ向け3Dプリント準備環境",
-      "summary": "3Dプリント用モデルの準備をブラウザで行う、個人向けワークスペース。OrcaSlicer v2.5.0のWebAssemblyエンジン候補はビルドやAPI適合性を確認済みだが、公開画面からの読み込みやスライスにはまだ接続されていない。",
-      "detail": "こいつは、デスクトップ版スライサーの設定やプロジェクト互換性をできるだけ保ちながら、3Dプリントの準備をブラウザで行うための作業場だ。中では上流のC++スライス処理を活かす方針で、OrcaSlicer v2.5.0のWebAssemblyエンジン候補はビルド、API適合性、非同期バインディング、Nodeでの動作確認まで進んでる。上流は安定版だけを追い、更新時も互換性テストに通らなければ既知の正常版を保つ仕組みだな。ただしREADMEによれば、公開UIはまだ準備画面の殻で、モデル形状の表示やエンジン呼び出し、スライスは未接続。ブラウザでの実運用やデスクトップ版との完全な機能・G-code同等性も確認できていない。",
-      "closingRemark": "エンジン候補には試験を重ねているが、公開画面のスライスボタンはまだ出番待ちだ。",
+      "title": "ブラウザー版3Dプリント準備環境",
+      "summary": "個人利用向けに、デスクトップスライサーの設定やスライス結果との互換性を保つブラウザー上の3Dプリント準備環境を目指している。OrcaSlicer v2.5.0のWebAssemblyエンジン候補は検証済みだが、公開画面からのスライスにはまだ接続されていない。",
+      "detail": "こいつは、デスクトップのスライサーに近い環境をブラウザーで使うための、個人向け3Dプリント準備ワークスペースだ。中では独自のスライサーを作るのではなく、OrcaSlicerのC++実装をWebAssembly化して活用する方針を取ってる。v2.5.0のエンジン候補はビルドやAPI適合性、Nodeでの動作確認を通過している一方、公開画面はまだエンジンを呼び出してスライスする段階には達していない。STL・3MF・OBJを扱うPrepare画面も構築中で、デスクトップ版の全機能やブラウザーでの配備互換性までは確認されていない。安定版だけを追い、検証が済むまでは対応バージョンを進めない作りだな。",
+      "closingRemark": "新しい安定版を見つけても、すぐ採用とはいかない。ここじゃスライス結果の検証が先ってわけだ。",
       "features": [
-        "OrcaSlicer v2.5.0のWebAssemblyエンジン候補を検証",
-        "安定版のみを追跡し、更新前に互換性テストを実施",
-        "検証に失敗した場合は既知の正常なデプロイを維持",
-        "公開UIからのエンジン呼び出しとスライスは未接続",
-        "デスクトップ版との完全な機能・G-code同等性は未確認"
+        "OrcaSlicerのC++スライス処理をWebAssemblyで利用する方針",
+        "v2.5.0エンジン候補のビルド・API適合性・Node動作を検証済み",
+        "STL・3MF・OBJを扱うPrepare画面を構築中",
+        "安定版のみを定期確認し、新版は追跡課題として通知",
+        "互換性を確認できない場合は既知の安定版を維持する方針"
       ],
       "technologies": [
         "JavaScript",
         "Python",
-        "OrcaSlicer",
-        "WebAssembly",
         "Three.js",
-        "STL",
-        "3MF",
+        "WebAssembly",
+        "C++",
+        "OrcaSlicer",
+        "one-slicer-api",
         "GitHub Actions"
       ],
       "categories": [
         "3Dプリント",
-        "ブラウザアプリ",
-        "WebAssembly",
-        "開発ツール"
+        "ブラウザーアプリ",
+        "スライサー",
+        "試作"
       ],
       "status": "試作",
       "confidence": "high",
       "summaryStyleVersion": "keeper-spoken-v5-individual-closing",
       "sourceRepositoryId": 1453622619,
-      "sourcePushedAt": "2026-12-17T21:39:08Z",
+      "sourcePushedAt": "2026-12-18T04:39:48Z",
       "sourceDefaultBranch": "main",
       "sourceMetadata": {
         "repositoryId": 1453622619,
         "name": "layer-workbench",
-        "pushedAt": "2026-12-17T21:39:08Z",
+        "pushedAt": "2026-12-18T04:39:48Z",
         "description": "",
         "topics": [],
         "homepage": "",
@@ -5631,8 +5629,8 @@
         "fork": false,
         "language": "JavaScript"
       },
-      "sourceFingerprint": "ee1661dcd07040018970bc71927caef9aa1468008b582b83f9594c765b50c16a",
-      "generatedAt": "2026-12-17T22:15:28.609Z"
+      "sourceFingerprint": "4dfa0ccc64ee719e08645f9b0100df3a80239ac4fdc99d7a9934a8d2cdefaae4",
+      "generatedAt": "2026-12-18T05:37:54.328Z"
     },
     "atoms3r-camera-pipeline": {
       "title": "AtomS3Rカメラ遅延検証",
@@ -5785,16 +5783,16 @@
       "generatedAt": "2026-11-25T08:51:37.489Z"
     },
     "pcb-workbench": {
-      "title": "PCB設計・製造レビュー基盤",
-      "summary": "ブラウザでPCBを編集し、EasyEDA ProやKiCadへ接続して設計・製造資料を確認する開発ワークベンチだ。ルーティングやDRC、JLCPCB向け出力に段階的な検証ゲートを置き、レビュー専用で使える範囲を明確にしている。",
-      "detail": "こいつは、ブラウザ上でのPCB設計確認やレビュー用出力をまとめて扱うためのワークベンチだ。中ではEasyEDA ProのBridge経由でプロジェクトを開き、部品配置や配線、論理ネットの編集と独立したKiCad変換を切り分けている。JLCPCB向けのGerberやBOM、CPLにはSHA-256による元データの紐づけやファイル整合性、ERC/DRCの判定を加えていて、出力前の検査内容も記録できる。手動ルート、through-via、ネット整理には専用の制約や補正監査が組み込まれているため、ブラウザ上の見た目だけで確定しない仕組みだ。現状はv0.8.0のレビュー専用段階で、製造承認や任意設計の発注可否まで保証しているわけではない。よく確認できるのは既知のフィクスチャや対応済みの設計に対する検証で、独立変換や実ブラウザ操作も段階的に回収している。",
-      "closingRemark": "レビューメーカーでも「レビュー専用」と「製造承認」は別物だと、JLCPCB出力まで通した上で残している。",
+      "title": "JLCPCB向けPCB設計レビュー基盤",
+      "summary": "ブラウザでPCB配置や配線、部品選定を編集し、JLCPCB向けの製造レビュー資材を生成するワークスペースだ。EasyEDA Pro連携や独立ビルド、KiCadによる検証ゲートを備えている。",
+      "detail": "こいつは、ブラウザで回路配置や配線を編集し、JLCPCB向けのレビュー資材へまとめるためのワークスペースだ。中ではEasyEDA ProのBridge経由でプロジェクトを接続し、DRCやERCの結果を保存できる。独立したNode/Bunビルドではschema-v1のJSONからKiCad候補を生成し、GerberやBOM、CPLの整合性を確認してる。ブラウザ上では配置、論理ネット、手動ルート、部品フットプリントを扱え、ガード付きAIパッチも監査できる。そこが面白いところだな。ただし現状はv0.8.0のREVIEW ONLYで、任意設計の製造承認や発注準備は確認できていない。",
+      "closingRemark": "0件のERC/DRCでも、任意設計の注文を許可する基準にはなっていない。出口にDO_NOT_ORDERを置いているのはそのためだ。",
       "features": [
-        "ブラウザ上で部品配置、論理ネット、配線を編集できる",
-        "EasyEDA Pro Bridge経由で既存ボードを検査できる",
-        "KiCad変換と独立したERC/DRC検証に対応する",
-        "JLCPCB向けGerber、BOM、CPLの出力と整合性を記録する",
-        "手動ルートやthrough-viaを検査ゲート付きで扱う"
+        "ブラウザでPCB配置、論理ネット、配線を編集できる",
+        "EasyEDA Pro Bridge経由でDRCとERCを実行する",
+        "JLCPCB向けGerber、BOM、CPLのレビューZIPを生成する",
+        "生成物とソースのSHA-256を検査し、改変を検知する",
+        "ガード付きAIパッチを適用前に監査できる"
       ],
       "technologies": [
         "JavaScript",
@@ -5802,26 +5800,26 @@
         "Python",
         "React",
         "Bun",
+        "Node.js",
         "KiCad",
-        "EasyEDA Pro",
-        "tscircuit"
+        "EasyEDA Pro"
       ],
       "categories": [
         "PCB設計",
         "製造レビュー",
-        "Webワークベンチ",
-        "開発ツール"
+        "ブラウザツール",
+        "EDA連携"
       ],
       "status": "試作",
       "confidence": "high",
       "summaryStyleVersion": "keeper-spoken-v5-individual-closing",
       "sourceRepositoryId": 1471086401,
-      "sourcePushedAt": "2026-12-17T21:37:41Z",
+      "sourcePushedAt": "2026-12-18T04:40:06Z",
       "sourceDefaultBranch": "main",
       "sourceMetadata": {
         "repositoryId": 1471086401,
         "name": "pcb-workbench",
-        "pushedAt": "2026-12-17T21:37:41Z",
+        "pushedAt": "2026-12-18T04:40:06Z",
         "description": "",
         "topics": [],
         "homepage": "",
@@ -5831,8 +5829,8 @@
         "fork": false,
         "language": "JavaScript"
       },
-      "sourceFingerprint": "9d390a371e5eb5d98b6c9b95413e25d73141f6e93c02b3699fa0ba72f1f57abe",
-      "generatedAt": "2026-12-17T22:15:43.395Z"
+      "sourceFingerprint": "d823cf62605fd10348a0fb5a0d90459aab15a3e2dc5bf1bbe12862bada9d38a1",
+      "generatedAt": "2026-12-18T05:37:44.224Z"
     },
     "triple-formation-battle": {
       "title": "三機編隊バトル試作",
