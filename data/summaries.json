@@ -1,43 +1,44 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-18T22:12:04.907Z",
+  "generatedAt": "2026-12-19T05:29:18.483Z",
   "repositories": {
     "github-tavern": {
       "title": "公開リポジトリ探索酒場",
-      "summary": "公開GitHubリポジトリを検索・閲覧するための個人ポータル。GitHub APIから一覧を取得し、説明や言語で横断検索できるほか、Copilot生成の概要やREADME由来の暫定説明もカード上で確認できます。",
-      "detail": "こいつは、公開GitHubリポジトリを酒場の依頼や記録のように探して閲覧するための個人ポータルだ。中ではGitHub APIから所有者の公開リポジトリを取得し、名前や説明、Topics、言語、Copilot要約を横断検索できるようにしてる。カードを選べば概要が表示され、技術領域ごとの分類や、Copilot未解析のリポジトリ向けにREADMEから作る暫定説明も使える。要約はGitHub Actionsが6時間ごとに更新を確認し、変更のあったものをCopilot CLIで解析して保存する仕組みだ。静的サイトとしてGitHub Pagesで公開でき、サイト側は公開APIを読むだけで書き込み操作はしない。定期処理は一度に最大8件なので、初回や多くの更新を処理するときは手動実行も想定されてる。",
-      "closingRemark": "6時間ごとに棚を見回り、更新分は一度に最大8件。酒場の記録係も、なかなか几帳面だな。",
+      "summary": "temesotejamの公開GitHubリポジトリを、酒場風の画面から探して概要を読める個人ポータル。GitHub APIで一覧を取得し、名前や説明、Topics、言語を横断検索できるほか、Copilotの日本語紹介やREADMEからの暫定説明も表示する。",
+      "detail": "こいつは、temesotejamが公開しているGitHubリポジトリを、古い情報端末風の画面から探して読むための個人ポータルだ。中ではGitHub APIから公開リポジトリを取得し、名前や説明、Topics、使用言語、Copilot要約をまとめて検索できる。カードを選べば概要が開き、Copilot未解析のものにはREADMEから作った短い説明を表示する仕組みもある。説明データはGitHub Actionsが6時間ごとに確認し、更新または新規のリポジトリをCopilot CLIで解析して保存するが、定期実行は1回最大8件までだ。GitHub Pagesで静的に公開でき、サイトは公開情報の閲覧に限られ、非公開リポジトリや書き込み操作は扱わない。",
+      "closingRemark": "要約の定期便は6時間ごと、積み込みは最大8件。急がせても、棚が一度に増えるわけじゃないらしい。",
       "features": [
         "公開リポジトリをGitHub APIから取得",
         "名前・説明・Topics・言語・要約を横断検索",
-        "技術領域ごとの簡易分類と詳細表示",
-        "Copilot CLIで変更分の説明を自動生成",
-        "未解析時はREADMEから暫定説明を表示"
+        "カテゴリでリポジトリを簡易分類",
+        "カードから詳細概要を表示",
+        "Copilot CLIで要約を定期更新し、未解析時はREADMEから暫定説明を表示"
       ],
       "technologies": [
         "JavaScript",
         "CSS",
         "HTML",
-        "GitHub REST API",
+        "GitHub API",
         "GitHub Actions",
         "GitHub Copilot CLI",
         "GitHub Pages"
       ],
       "categories": [
         "Web・ツール",
-        "GitHub運用",
-        "自動要約"
+        "GitHub",
+        "リポジトリ検索",
+        "静的サイト"
       ],
       "status": "ツール",
       "confidence": "high",
       "summaryStyleVersion": "keeper-spoken-v5-individual-closing",
       "sourceRepositoryId": 1356723072,
-      "sourcePushedAt": "2026-12-18T13:01:31Z",
+      "sourcePushedAt": "2026-12-18T22:12:06Z",
       "sourceDefaultBranch": "main",
       "sourceMetadata": {
         "repositoryId": 1356723072,
         "name": "github-tavern",
-        "pushedAt": "2026-12-18T13:01:31Z",
+        "pushedAt": "2026-12-18T22:12:06Z",
         "description": "",
         "topics": [],
         "homepage": "",
@@ -47,8 +48,8 @@
         "fork": false,
         "language": "JavaScript"
       },
-      "sourceFingerprint": "f0a2cd08a86fd5d08d6da914aa1039d2edd1b80c16a6f505781a9b92b2642924",
-      "generatedAt": "2026-12-18T22:12:04.906Z"
+      "sourceFingerprint": "e5d1017100e18bf18de8754a5a2e41400b1359e328f52481ae16f0dea3a1ddbf",
+      "generatedAt": "2026-12-19T05:29:18.483Z"
     },
     "semicircle-decay-sim": {
       "title": "足裏形状付きロッキング解析",
@@ -300,16 +301,16 @@
       "generatedAt": "2026-09-04T10:52:42.974Z"
     },
     "spike-rt-web-toolkit": {
-      "title": "SPIKE-RTブラウザ開発キット",
-      "summary": "SPIKE-RTアプリをブラウザだけで編集、ビルド、書き込み、ログ確認するためのツールキットです。GitHub ActionsとGitHub Pagesを使い、変更したCアプリだけを差分ビルドしてSPIKE Prime Hubへ配布できます。",
-      "detail": "こいつは、SPIKE-RTアプリをブラウザ中心で開発して実機へ届けるためのツールキットだ。中ではCソースをGitHub Actionsでビルドし、生成したfirmwareをGitHub Pagesから選べる形にしてる。WebUSBとDfuSeでSPIKE Prime HubのDFUモードへ書き込み、終了後は正式な0x08000000ブート先へ戻す運用だ。SHA-256による確認や差分ビルド、キャッシュ再利用で無駄な再ビルドも減らせる。さらにWeb Serialを使えば115200 bpsのUSBシリアルログをブラウザ内で確認できるから、書き込み後の動作を切り分けやすい。Windows向けの専用WinUSB設定導線もあるが、未設定PCへの新規ドライバ割り当て経路だけは実機確認待ちだ。",
-      "closingRemark": "キャッシュが消えても再ビルドできるが、Windowsの新規WinUSB割り当てだけはまだ確認の途中だ。",
+      "title": "SPIKE Primeのブラウザ書込み基盤",
+      "summary": "SPIKE-RTアプリをブラウザから編集・ビルドし、SPIKE Prime Hubへ書き込むツールキットです。GitHub Actionsで差分ビルドし、WebUSBによるDFU転送とWeb Serialによる実行ログ確認まで一体化している。",
+      "detail": "こいつは、SPIKE-RTアプリをブラウザの開発環境とGitHub上で回し、実機へ届けるためのツールキットだ。中では`apps/`のCソースをGitHub Actionsでビルドし、複数のアプリをSHA-256で管理しながらキャッシュ再利用や差分ビルドを行っている。GitHub Pagesからはアプリを選び、WebUSBとDfuSeでSPIKE Prime Hubへ書き込み、終了後はLEGO Hubの0x08000000を起点にSPIKE-RTを起動する。実行中のUSBシリアルはChrome / EdgeのWeb Serial APIで115200 bpsで表示でき、ボタンやモーター、LEDなどのログ確認にも使える。収録アプリは一通り揃っており、課題作成やWindows用WinUSBセットアップも提供しているが、WinUSB未設定PCでのドライバ割り当てだけは実機確認待ちだ。",
+      "closingRemark": "DFUを書き換えたあとの再起動まで確認済みなのに、Windows側のドライバ設定だけに最終確認が残っているのは妙に実機らしいところだ。",
       "features": [
-        "CアプリをGitHub Actionsで固定ビルドする",
-        "変更されたアプリだけを差分ビルドする",
-        "SHA-256確認付きでファームウェアを再利用する",
-        "WebUSBとDfuSeでSPIKE Prime Hubへ書き込む",
-        "Web Serialで115200 bpsの実行ログを表示する"
+        "CアプリをGitHub Actionsで差分ビルドしてfirmwareを生成",
+        "WebUSBとDfuSeでSPIKE Prime HubへDFU書き込み",
+        "SHA-256による書き込み対象の検証",
+        "Web Serialで115200 bpsの実行ログを表示",
+        "課題作成とWindows初回WinUSBセットアップを提供"
       ],
       "technologies": [
         "C",
@@ -318,25 +319,25 @@
         "CSS",
         "SPIKE-RT",
         "GitHub Actions",
-        "GitHub Pages",
-        "WebUSB"
+        "WebUSB",
+        "Web Serial"
       ],
       "categories": [
-        "組込み開発",
         "ファームウェア",
+        "教育",
         "Webツール",
-        "教育"
+        "開発基盤"
       ],
-      "status": "ツール",
+      "status": "試作",
       "confidence": "high",
       "summaryStyleVersion": "keeper-spoken-v5-individual-closing",
       "sourceRepositoryId": 1341511616,
-      "sourcePushedAt": "2026-12-17T12:05:56Z",
+      "sourcePushedAt": "2026-12-19T05:17:42Z",
       "sourceDefaultBranch": "main",
       "sourceMetadata": {
         "repositoryId": 1341511616,
         "name": "spike-rt-web-toolkit",
-        "pushedAt": "2026-12-17T12:05:56Z",
+        "pushedAt": "2026-12-19T05:17:42Z",
         "description": "",
         "topics": [],
         "homepage": "",
@@ -346,8 +347,8 @@
         "fork": false,
         "language": "C"
       },
-      "sourceFingerprint": "b292ebef22e4bd5ed1eda8a0d9bf02e2f5aacf6a2991472055bd997a44a7220e",
-      "generatedAt": "2026-12-17T13:28:46.953Z"
+      "sourceFingerprint": "aed0d6e3b4b783fac460b93d3f898a1d4acc377f0a1e1df5d10f47fb80285d57",
+      "generatedAt": "2026-12-19T05:28:04.649Z"
     },
     "reaction-wheel-rocker-baseline-sim": {
       "title": "反応ホイール機体の基準シミュレータ",
@@ -5090,43 +5091,43 @@
       "generatedAt": "2026-10-24T04:47:37.319Z"
     },
     "2026_10_24": {
-      "title": "現象を迷宮に変える現実探索ゲーム",
-      "summary": "現実のニュースや現象を毎回形の変わる迷宮に変える、一人用探索ゲームだ。矢印キーや画面操作で移動し、敵を倒して仲間にしたり、公開ニュースを次の階や現象の生成に反映できる。",
-      "detail": "こいつは、現実のニュースや身近な現象を題材に迷宮を作るブラウザゲームだ。プレイヤーはターン制で移動、攻撃、観測、回復を行い、敵を倒して最大3体まで仲間を増やし、空腹や体力を管理しながら3階を目指す。中ではHTML Canvas、JavaScript、CSS、JSONデータを使い、ニュースのカテゴリを迷宮の色や敵の種類、選択後の階への効果に結び付けている。地域・科学・交通・環境の公開ニュースはGitHub Actionsで6時間ごとに収集され、取得失敗時は直前のデータを残す仕組みだ。記事本文は保存せず、見出し・配信元・日時・出典だけを扱うため、記事への賛否をゲーム内の選択と混同しない構成になっている。ポケモン不思議のダンジョンの設計研究を着想にしているが、コード、画像、名称、音声は独自に作っている。",
-      "closingRemark": "ニュース見出しが迷宮の敵や階の性質に変わる。現実の断片は、こちらで一度だけ危険なほど軽くなっている。",
+      "title": "現実ニュース探索迷宮",
+      "summary": "現実のニュースや現象を手掛かりに形が変わる迷宮を探索する、ブラウザ版のターン制ゲームだ。公開RSSを基にしたニュース地形と、移動・観測・仲間化を組み合わせた調査が特徴だ。",
+      "detail": "こいつは、現実の現象や小さなニュースをゲーム内の迷宮へ変換するための一人用探索ゲームだ。プレイヤーは矢印キーや画面上の方向ボタンで移動し、敵や仲間、空腹、HPを管理しながら階段を探す。中ではプレイヤーと仲間、敵が1ターンずつ行動し、現象を「観測」して仲間にできる仕組みになっている。GitHub Actionsが6時間ごとに公開RSSを収集し、地域・環境・交通・科学のニュースを迷宮の色や出現する現象に反映する。記事本文は保存せず見出し・配信元・日時・リンクだけを扱い、事故や災害などの見出しも除外している。GitHub Pagesで遊べる完成度はあるが、現実地点の選択が記事への賛否を表すものではなく、ゲーム進行への選択肢だ。",
+      "closingRemark": "ニュース見出しが敵や地形になる迷宮で、記事の内容を断定せず確かめる余地を残しているところがこの作品らしい。",
       "features": [
-        "矢印キー、WASD、画面ボタンで操作できるターン制探索",
-        "敵を倒すと仲間化できる観測システム",
-        "公開RSSを基に迷宮の色や現象を自動生成",
-        "記事本文を保存せず見出しと出典だけをゲーム内に表示",
-        "カテゴリに応じた回復、熱、地図、観測能力の副効果"
+        "ニュース入力で迷宮の色や敵が変化する",
+        "ターン制移動と敵・仲間の行動",
+        "現象の観測による仲間化",
+        "空腹とHPを管理して3Fから脱出する",
+        "GitHub Actionsによる公開RSSの定期更新"
       ],
       "technologies": [
         "JavaScript",
         "HTML",
         "CSS",
-        "HTML Canvas",
-        "JSON",
+        "Canvas",
         "GitHub Actions",
         "RSS",
-        "localStorage"
+        "JSON",
+        "Python"
       ],
       "categories": [
         "ブラウザゲーム",
         "ローグライク",
-        "ニュース可視化",
-        "自動生成"
+        "ニュース",
+        "シミュレーション"
       ],
-      "status": "試作",
+      "status": "完成品",
       "confidence": "high",
       "summaryStyleVersion": "keeper-spoken-v5-individual-closing",
       "sourceRepositoryId": 1431824671,
-      "sourcePushedAt": "2026-12-18T21:54:35Z",
+      "sourcePushedAt": "2026-12-19T05:02:55Z",
       "sourceDefaultBranch": "main",
       "sourceMetadata": {
         "repositoryId": 1431824671,
         "name": "2026_10_24",
-        "pushedAt": "2026-12-18T21:54:35Z",
+        "pushedAt": "2026-12-19T05:02:55Z",
         "description": "",
         "topics": [],
         "homepage": "",
@@ -5136,8 +5137,8 @@
         "fork": false,
         "language": "JavaScript"
       },
-      "sourceFingerprint": "3b031099cdb545a199ee1dee4765bb9332add6a542aadc366c3a985801283869",
-      "generatedAt": "2026-12-18T22:11:31.615Z"
+      "sourceFingerprint": "92f5904c02867cff5a2452cd29307d57f3836b4610e3a0c2600057a686bc5297",
+      "generatedAt": "2026-12-19T05:28:29.320Z"
     },
     "2026_10_24_2": {
       "title": "協調実験つきボクセルサバイバル",
@@ -5386,41 +5387,42 @@
       "generatedAt": "2026-10-30T06:00:51.432Z"
     },
     "github-ai-researcher": {
-      "title": "公開リポジトリAI横断研究",
-      "summary": "GitHub上の所有者公開リポジトリを横断して調べ、技術や再利用できる実装、新しい研究テーマを提案するツール。分析結果は根拠ファイル付きのプロフィールやレポートにまとめ、検索・比較できるPagesダッシュボードにも反映します。",
-      "detail": "こいつは、temesotejamが所有する公開リポジトリを横断して、過去の実装や技術を次の研究・開発に生かすためのAI研究員だ。中ではGitHub APIや公開Raw URLからREADME、構成、設定、代表的なソースをサイズと件数を絞って集め、リポジトリごとの技術プロフィールと横断分析レポートを作ってる。提案には根拠ファイルを添え、GitHub Pagesの画面では検索や条件での絞り込み、最大3件の比較、109件の要素を結ぶKnowledge Graphを使って結果をたどれる。Actionsから手動実行できるほか、毎日更新を確認し、変更がない日は分析やデータ更新を省く仕組みだ。ただし、調査先は公開リポジトリだけで、元リポジトリのコード変更やIssue・Pull Request作成は行わない。AIの提案にも誤りはあり得るから、実験に移る前に根拠を確かめる必要があるな。",
-      "closingRemark": "公開コードは読むが実行せず、提案は根拠付きで保管する。研究員としては、ずいぶん慎重な仕事ぶりだな。",
+      "title": "公開リポジトリ横断AI研究員",
+      "summary": "GitHub AI Researcherは、所有する公開リポジトリを横断して調べ、技術や再利用できる実装、組み合わせの候補、新しい研究テーマを根拠付きで整理するAI分析ツール。GitHub Actionsから定期・手動実行でき、結果はプロフィールやMarkdownレポート、GitHub Pagesの検索・比較ダッシュボードにまとまる。",
+      "detail": "こいつは、所有する公開リポジトリを横断して、過去の実装を次の研究や開発に生かすためのAI研究員だ。中では公開GitHub APIから一覧や構成を取り、READMEやソースコードは公開Raw URLからサイズと件数を制限して集めてる。Copilot CLIで技術プロフィールやリポジトリ間の再利用候補をまとめ、根拠ファイルと一緒にJSONやMarkdownへ記録する仕組みだな。更新分を毎日調べるほか、手動実行や既存プロフィールの再解析もでき、結果は検索や比較ができるPagesの画面で確認できる。ただし、非公開リポジトリは扱わず、元リポジトリへの変更やIssue・Pull Requestの作成もしない。提案には誤りもあり得るから、実験に移る前に根拠を確かめるところまでが仕事ってわけだ。",
+      "closingRemark": "調査対象は公開範囲にきっちり限定。集めた知見も、元のリポジトリには手を出さず自分の棚へ戻すわけだな。",
       "features": [
-        "公開リポジトリだけを読み取り、コードは実行しない",
-        "技術プロフィールと根拠付きの横断分析レポートを生成",
-        "GitHub Pagesで検索・絞り込み・最大3件の比較が可能",
-        "109件の要素を結ぶKnowledge Graphを搭載",
-        "更新がない日は分析とデータ書き換えをスキップ"
+        "公開リポジトリのプロフィールと更新情報を記録",
+        "実装の再利用候補やプロジェクト間の組み合わせを分析",
+        "提案を根拠ファイルとセットで保存",
+        "検索・絞り込み・比較ができるGitHub Pagesダッシュボード",
+        "定期実行と手動実行に対応"
       ],
       "technologies": [
         "JavaScript",
         "GitHub Actions",
-        "GitHub Pages",
         "GitHub API",
         "GitHub Copilot CLI",
+        "GitHub Pages",
+        "JSON",
         "Markdown"
       ],
       "categories": [
-        "AI研究支援",
-        "GitHub自動化",
-        "リポジトリ分析",
+        "AI分析",
+        "リポジトリ調査",
+        "研究支援",
         "ダッシュボード"
       ],
       "status": "ツール",
       "confidence": "high",
       "summaryStyleVersion": "keeper-spoken-v5-individual-closing",
       "sourceRepositoryId": 1441487171,
-      "sourcePushedAt": "2026-12-17T22:26:07Z",
+      "sourcePushedAt": "2026-12-18T22:20:51Z",
       "sourceDefaultBranch": "main",
       "sourceMetadata": {
         "repositoryId": 1441487171,
         "name": "github-ai-researcher",
-        "pushedAt": "2026-12-17T22:26:07Z",
+        "pushedAt": "2026-12-18T22:20:51Z",
         "description": "",
         "topics": [],
         "homepage": "",
@@ -5430,8 +5432,8 @@
         "fork": false,
         "language": "JavaScript"
       },
-      "sourceFingerprint": "0bcf8bf69e553da62b2d3be9e6439cb9c2a61549d1b300c21434b34804138793",
-      "generatedAt": "2026-12-18T05:38:02.554Z"
+      "sourceFingerprint": "e040bd42e2e351d8c0627e6888d12bef767873bc46f492a2d248438f6a452537",
+      "generatedAt": "2026-12-19T05:29:05.217Z"
     },
     "personal-browser-os": {
       "title": "ブラウザー内の個人デスクトップ",
@@ -5583,43 +5585,43 @@
       "generatedAt": "2026-12-14T14:30:50.753Z"
     },
     "layer-workbench": {
-      "title": "ブラウザー向け3Dプリント作業台",
-      "summary": "個人利用向けに、ブラウザーで3Dプリント準備を進める作業台を整備している。OrcaSlicerの安定版を基にしたWebAssemblyエンジン候補は検証済みだが、公開画面はまだモデル表示やスライスに未接続で、現状と到達点を分けて確認できる。",
-      "detail": "こいつは、デスクトップ版OrcaSlicerの設定やスライス結果をできるだけ保ちながら、ブラウザーで3Dプリント準備を進める個人用作業台だ。中では上流のC++スライサーをWebAssembly化する方針で、v2.5.0候補はone-slicer-api 0.7.0への適合や非同期バインディング、Nodeでのエンドツーエンド確認を通してる。安定版だけを追い、GitHub Actionsが新しい安定タグを見つけても、自動で更新や公開には進まない。いっぽう今の公開画面はSTL・3MF・OBJファイルの選択と一覧までで、形状表示やエンジン呼び出し、スライスは未接続だ。SharedArrayBufferが必要な候補エンジンのPages上での動作も未検証で、完全なデスクトップ互換を示す段階ではないな。",
-      "closingRemark": "エンジン候補は試験を通ったが、公開画面はまだ入口のまま。段取りの差が、いまの進捗をよく表してる。",
+      "title": "ブラウザー版3Dプリント準備環境",
+      "summary": "OrcaSlicerを土台に、3Dプリント用モデルの準備やスライスをブラウザーで行うための個人向けワークスペース。WebAssemblyエンジン候補は検証済みだが、公開画面からの読み込みやスライスはまだ接続されていない。",
+      "detail": "こいつは、デスクトップ版スライサーの設定やプロジェクトとの互換性をなるべく保ちながら、3Dプリントの準備をブラウザーで行うための個人向け環境だ。中ではOrcaSlicerのC++スライス処理を優先してWebAssemblyへ移し、候補エンジンはビルドとAPI適合性、Nodeでの動作確認まで済ませてる。公開画面はPrepareワークスペースを作り直している途中で、今できるのはSTL・3MF・OBJファイルの一覧表示まで。モデル表示やプロファイル読み込み、エンジン実行、スライス操作はまだつながっていない。安定版だけを追い、互換性を確認できなければ既知の動作版を保つ方針だが、ブラウザーでの公開準備やデスクトップとの完全な機能一致までは確認できていない。",
+      "closingRemark": "新しい安定版を見つけても、検証が済むまでは追跡課題を立てるだけ。急がないところも、この作業台の流儀らしいな。",
       "features": [
-        "STL・3MF・OBJファイルを選択できるブラウザー画面",
+        "STL・3MF・OBJファイルを選択して一覧表示",
         "OrcaSlicer v2.5.0のWebAssemblyエンジン候補を検証",
-        "安定版の更新を定期確認し、新タグを追跡課題で通知",
-        "エンジン監査や互換性を記録したドキュメント",
-        "上流エンジンとブラウザー向けUIを分離する方針"
+        "上流の安定版リリースを毎日確認し、更新時は追跡課題を作成",
+        "互換性を確認できない場合は既知の動作版を維持",
+        "未実装機能や互換性の差を監査資料で管理"
       ],
       "technologies": [
+        "JavaScript",
+        "Python",
+        "Three.js",
         "OrcaSlicer",
         "C++",
         "WebAssembly",
         "one-slicer-api",
-        "Three.js",
-        "JavaScript",
-        "GitHub Actions",
-        "GitHub Pages"
+        "GitHub Actions"
       ],
       "categories": [
         "3Dプリント",
-        "ブラウザーアプリ",
         "スライサー",
+        "Webアプリ",
         "WebAssembly"
       ],
-      "status": "試作",
+      "status": "ツール",
       "confidence": "high",
       "summaryStyleVersion": "keeper-spoken-v5-individual-closing",
       "sourceRepositoryId": 1453622619,
-      "sourcePushedAt": "2026-12-18T21:41:02Z",
+      "sourcePushedAt": "2026-12-19T04:39:02Z",
       "sourceDefaultBranch": "main",
       "sourceMetadata": {
         "repositoryId": 1453622619,
         "name": "layer-workbench",
-        "pushedAt": "2026-12-18T21:41:02Z",
+        "pushedAt": "2026-12-19T04:39:02Z",
         "description": "",
         "topics": [],
         "homepage": "",
@@ -5629,8 +5631,8 @@
         "fork": false,
         "language": "JavaScript"
       },
-      "sourceFingerprint": "f82913d462c6e0d61746a03a4612814ba8faa7d643a15ffaf50c45b860fd79b5",
-      "generatedAt": "2026-12-18T22:11:56.946Z"
+      "sourceFingerprint": "405328a9b8df3787b8e37ee844c1b3e9a162f1d2ad2899e248be1e08a0b9adfa",
+      "generatedAt": "2026-12-19T05:28:40.541Z"
     },
     "atoms3r-camera-pipeline": {
       "title": "AtomS3Rカメラ遅延検証",
@@ -5783,43 +5785,43 @@
       "generatedAt": "2026-11-25T08:51:37.489Z"
     },
     "pcb-workbench": {
-      "title": "PCB設計・製造レビュー基盤",
-      "summary": "ブラウザでPCB設計を編集・確認し、EasyEDA ProやKiCadを介してJLCPCB向け成果物を生成する開発ワークベンチだ。ルーティング、ERC/DRC、ドリル・寸法整合、納品物の監査を段階的に検証できる。",
-      "detail": "こいつは、PCB設計をブラウザ上で作成・編集し、製造レビューのための成果物へ進めるためのワークベンチだ。中ではEasyEDA Proへの接橋と独立したJSONからのビルドを持ち、抵抗・コンデンサ配置、論理ネット、手動ルート、部品フットプリント、GerberやBOM/CPLを扱ってる。KiCadによるERC/DRCやExcellonドリル情報の照合も設けていて、生成物をSHA-256で束ねたマニフェストやDO_NOT_ORDERの判定まで自動確認する。設計の保存、バックアップ、ブラウザ表示、ローカルNode/Bunビルドの経路もそろっているが、現状はv0.8.0のREVIEW ONLYで、任意の設計や実装途上のルーティングを製造承認済みとは扱っていない。特定フィクスチャで検証が通っている範囲と、製造向け最終確認が必要な範囲を分けている。",
-      "closingRemark": "レビューバンドルには「DO_NOT_ORDER」が残る。通過したERC/DRCを、実機発注の樽に直接流さないための仕組みだ。",
+      "title": "PCB設計と製造検査ワークベンチ",
+      "summary": "ブラウザでPCB設計を編集し、JLCPCB向けの資料生成やEasyEDA Proとの連携を行うワークスペースだ。ネット接続、配置、配線、ERC/DRC検査、レビュー用バンドルの生成までを一つの流れで確認できる。",
+      "detail": "こいつは、ブラウザからPCBの配置や論理的な接続を扱い、JLCPCB向けの製造レビュー資料を作るためのワークスペースだ。中ではEasyEDA Proのローカルブリッジ経由で既存ボードを取り込み、AI生成パッチの監査、トラックやビアの編集、シリアライズ済みモデルの検証を行っている。NodeまたはBunのビルド経路からKiCad向け候補を生成し、独立したERC/DRCやExcellon、Gerberの整合確認にも使える。ブラウザのエディターでは抵抗やコンデンサの配置、論理ネット、ラットラインを扱えるが、実装段階ごとに物理DRCや完全な配線保証は別で確認する仕組みだ。現状はv0.8.0のレビュー専用で、READMEにも本番承認や発注可能出力は有効にしていないと明記されている。",
+      "closingRemark": "レビューバンドルには「DO_NOT_ORDER」が入る。ワークベンチを動かすときは、確認済みボードと未承認の候補を分けて持っておく必要がありそうだ。",
       "features": [
-        "ブラウザからPCB配置、論理ネット、回路記号、手動ルートを編集",
-        "EasyEDA Pro Bridge経由でプロジェクト接続と検証結果保存",
-        "KiCadのERC/DRCとExcellonドリル整合を独立監査",
-        "JLCPCB向けGerber、BOM、CPL、STEP、マニフェストを生成",
-        "失敗時に成果物を削除し、SHA-256マニフェストで配布物を検証"
+        "ブラウザでPCB配置、論理ネット、ラットラインを編集できる",
+        "EasyEDA Pro API Gatewayやローカルブリッジから既存プロジェクトを扱える",
+        "JLCPCB向けGerber、BOM、CPL、STEP、ネットリストのレビュー資料を生成する",
+        "AI生成パッチを監査し、許可されたモデル変更だけを適用する",
+        "独立したERC/DRC、配線、ドリル、ファイル整合を検査する"
       ],
       "technologies": [
         "JavaScript",
         "TypeScript",
         "Python",
         "React",
+        "Node.js",
         "Bun",
-        "EasyEDA Pro",
-        "KiCad",
-        "JLCPCB"
+        "EasyEDA",
+        "KiCad"
       ],
       "categories": [
         "PCB設計",
         "製造レビュー",
-        "回路検証",
-        "ブラウザツール"
+        "ブラウザツール",
+        "開発基盤"
       ],
-      "status": "実験/試作",
+      "status": "試作",
       "confidence": "high",
       "summaryStyleVersion": "keeper-spoken-v5-individual-closing",
       "sourceRepositoryId": 1471086401,
-      "sourcePushedAt": "2026-12-18T21:43:15Z",
+      "sourcePushedAt": "2026-12-19T04:38:51Z",
       "sourceDefaultBranch": "main",
       "sourceMetadata": {
         "repositoryId": 1471086401,
         "name": "pcb-workbench",
-        "pushedAt": "2026-12-18T21:43:15Z",
+        "pushedAt": "2026-12-19T04:38:51Z",
         "description": "",
         "topics": [],
         "homepage": "",
@@ -5829,8 +5831,8 @@
         "fork": false,
         "language": "JavaScript"
       },
-      "sourceFingerprint": "bbcffea87702239d95f5f2932b46334c59795e53eecd53575287b56b3a7553a5",
-      "generatedAt": "2026-12-18T22:11:44.299Z"
+      "sourceFingerprint": "8c187e0caea631c00f93efbefeed3cd99d34ac76db1189c4d563110298e423ad",
+      "generatedAt": "2026-12-19T05:28:54.177Z"
     },
     "triple-formation-battle": {
       "title": "三機編隊バトル試作",
@@ -5929,43 +5931,41 @@
       "generatedAt": "2026-11-30T08:42:59.189Z"
     },
     "technical-knowledge-public": {
-      "title": "実機検証の技術ナレッジベース",
-      "summary": "実機検証や技術的な問題解決で得た知見を、再確認できる記事として公開するナレッジベースだ。PC周辺機器や組込み、設計、文書、Web描画まで扱い、検証条件や未確認事項、適用範囲も明記している。",
-      "detail": "こいつは、実機検証や技術的な問題解決から得た知見を記事にまとめ、公開するナレッジベースだ。中を見ると、eGPUの再接続やESCの始動不良、Flashのバックアップ、PCBのパッド確認など、分野の違う事例が並んでる。記事では、見た目の認識と実動作、座標と外形といった似ているけれど別の確認点を切り分け、条件や未確認事項、適用範囲も示している。最近の記事にはG-codeの位置が分からない区間を勝手につながない、というプレビュー上の扱いもある。ルートには記事群とdocs、mkdocs.ymlがあるが、公開サイトの構成や運用まではこの資料だけでは分からないな。",
-      "closingRemark": "G-codeの位置が不明なら線をつながない。記事の流儀は、図面の外でも一貫してるようだな。",
+      "title": "実機検証の技術ナレッジ集",
+      "summary": "実機検証や技術的な問題解決で得た知見を、公開記事として整理したナレッジベース。機器やソフトの認識と実動作、構造と受理などを切り分け、検証条件や未確認事項、適用範囲も示しています。",
+      "detail": "こいつは、実機の検証や技術的な問題解決で得た知見を、あとから参照できる形にまとめた公開ナレッジベースだ。記事では、eGPUの再接続やESCの始動不良、Flashのバックアップと復元、PDFの互換性、3D座標変換など、扱う題材ごとに確認すべき点を分けて説明してる。たとえば、機器が認識されたことと実際に動くこと、変換の順序と独立した検証を混同しない、という具合だな。READMEには記事一覧があり、検証条件・未確認事項・適用範囲を明記するとしている。MkDocsの設定ファイルもあるが、記事の内容を広く一般化できるかまでは、個別の適用範囲を見て判断する必要がある。",
+      "closingRemark": "認識しただけで動作確認とはしない。その慎重さが、eGPUからPDFまで記事をまたいで通ってるな。",
       "features": [
-        "実機検証や問題解決の知見を記事として公開",
+        "実機検証や技術的な問題解決から得た知見を公開",
+        "記事ごとに検証の観点を分けて説明",
         "検証条件・未確認事項・適用範囲を明記",
-        "認識と実動作など、混同しやすい確認点を切り分ける",
-        "組込み機器からWeb描画まで幅広い事例を収録",
-        "G-codeの位置不明区間をプレビューで勝手につながない方針"
+        "機器、ソフトウェア、設計など幅広い題材を扱う"
       ],
       "technologies": [
-        "Windows",
-        "eGPU",
-        "ESC",
-        "Flash",
-        "PDF",
-        "PCB",
-        "MATLAB・Simulink",
-        "Raspberry Pi Pico"
+        "MkDocs",
+        "Playwright",
+        "MATLAB",
+        "Simulink",
+        "Raspberry Pi Pico",
+        "G-code",
+        "SVG",
+        "PCB"
       ],
       "categories": [
         "技術ナレッジ",
         "実機検証",
-        "トラブルシューティング",
-        "技術記事"
+        "トラブルシューティング"
       ],
       "status": "教材",
       "confidence": "high",
       "summaryStyleVersion": "keeper-spoken-v5-individual-closing",
       "sourceRepositoryId": 1476436095,
-      "sourcePushedAt": "2026-12-18T12:05:27Z",
+      "sourcePushedAt": "2026-12-19T05:04:49Z",
       "sourceDefaultBranch": "main",
       "sourceMetadata": {
         "repositoryId": 1476436095,
         "name": "technical-knowledge-public",
-        "pushedAt": "2026-12-18T12:05:27Z",
+        "pushedAt": "2026-12-19T05:04:49Z",
         "description": "",
         "topics": [],
         "homepage": "",
@@ -5975,8 +5975,8 @@
         "fork": false,
         "language": ""
       },
-      "sourceFingerprint": "6357a0f94830bbb02f057f5351620b25a2b5f7dcb7e07922875c9bba551401f7",
-      "generatedAt": "2026-12-18T13:01:19.325Z"
+      "sourceFingerprint": "47338d6cd90d37da5b9bdf290fa2c0311c238cb11c16525ecb1433afb3c71f3b",
+      "generatedAt": "2026-12-19T05:28:16.148Z"
     },
     "yokai2-sinuchi-YuQR": {
       "title": "妖怪ウォッチ2真打QR集",
