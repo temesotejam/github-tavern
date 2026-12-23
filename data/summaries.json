@@ -1,18 +1,18 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-23T14:02:36.711Z",
+  "generatedAt": "2026-12-23T23:15:06.524Z",
   "repositories": {
     "github-tavern": {
-      "title": "公開リポジトリ探索ポータル",
-      "summary": "公開リポジトリを酒場風の画面から探して選ぶ、個人向けの閲覧ポータル。GitHub APIで情報を集め、名前や説明、Topics、言語を横断検索できるほか、Copilotの日本語概要やREADMEからの暫定説明も表示する。",
-      "detail": "こいつは、temesotejamが公開しているGitHubリポジトリを、酒場風の画面から探して選ぶ個人ポータルだ。中ではGitHub APIから一覧を取り、名前・Description・Topics・使用言語・Copilot要約を横断検索し、技術領域ごとに簡易分類してる。カードを選べば概要が開き、Copilot解析前のものにはREADMEから作る暫定説明も出る。裏側ではGitHub Actionsが6時間ごとに一覧を確認し、前回のpush以降に変化したものを最大8件ずつ解析して summaries.json に反映する仕組みだな。サイト側は公開APIを読むだけで、Private Repositoryや書き込み操作は扱わず、GitHub Pagesで静的に公開できる。",
-      "closingRemark": "更新がなければ再解析はなし、定期実行も一度に最大8件。差分のない夜は、この帳簿も静かなものだな。",
+      "title": "公開リポジトリ案内所",
+      "summary": "temesotejamが公開しているGitHubリポジトリを、酒場風の画面から検索・分類して中身を確かめる個人向けポータル。GitHub APIで一覧を取得し、CopilotがREADMEや設定をもとに作る日本語要約と、未解析時のREADME暫定説明を表示する。",
+      "detail": "こいつは、temesotejamが公開しているGitHubリポジトリを、古い情報端末を思わせる画面から探して選ぶための個人ポータルだ。中ではGitHub APIから一覧を取り、名前や説明、Topics、言語、Copilot要約を横断検索し、技術領域ごとの簡易分類や選んだ項目の詳細表示をしてる。Copilot要約はActionsが6時間ごとに更新状況を確認し、前回以降に変更されたものを最大8件ずつ解析してキャッシュする仕組みだ。まだ解析されていない項目にはREADMEから短い暫定説明を出すから、新しいリポジトリも空欄になりにくい。GitHub Pagesで静的に公開でき、読むのは公開情報だけで、非公開リポジトリや書き込み操作は扱わない。",
+      "closingRemark": "6時間ごとに最大8件、という具合に酒場の帳簿も少しずつ更新する。急ぎの棚卸しは手動実行に任せる設計だな。",
       "features": [
-        "公開リポジトリをGitHub APIから取得し、Private Repositoryは対象外",
-        "名前・説明・Topics・言語・Copilot要約を横断検索",
-        "技術領域ごとの簡易分類と、カードからの概要表示",
-        "Copilot解析済みの日本語説明と、READMEからの暫定説明",
-        "GitHub Actionsが変更分を定期解析し、要約データを更新"
+        "公開リポジトリ一覧をGitHub APIから取得",
+        "名前・説明・Topics・言語・要約を横断検索",
+        "技術領域ごとの簡易分類と詳細表示",
+        "Copilot CLIで変更のあったリポジトリを定期解析",
+        "未解析リポジトリにはREADME由来の暫定説明を表示"
       ],
       "technologies": [
         "JavaScript",
@@ -24,20 +24,20 @@
         "GitHub Pages"
       ],
       "categories": [
-        "Web・ツール",
-        "GitHub",
-        "リポジトリ検索"
+        "Webアプリ",
+        "開発者ツール",
+        "GitHubリポジトリ検索"
       ],
       "status": "ツール",
       "confidence": "high",
       "summaryStyleVersion": "keeper-spoken-v5-individual-closing",
       "sourceRepositoryId": 1356723072,
-      "sourcePushedAt": "2026-12-23T06:17:01Z",
+      "sourcePushedAt": "2026-12-23T14:02:38Z",
       "sourceDefaultBranch": "main",
       "sourceMetadata": {
         "repositoryId": 1356723072,
         "name": "github-tavern",
-        "pushedAt": "2026-12-23T06:17:01Z",
+        "pushedAt": "2026-12-23T14:02:38Z",
         "description": "",
         "topics": [],
         "homepage": "",
@@ -47,8 +47,8 @@
         "fork": false,
         "language": "JavaScript"
       },
-      "sourceFingerprint": "ca53f1e54f92330fc5a003d02bca581f25f85243ece3e069c6847092e3c7f8b7",
-      "generatedAt": "2026-12-23T14:02:36.711Z"
+      "sourceFingerprint": "d8fb6e07ae0c34b01dbd6e5a1437048e5fd4de99bb1bb365c5ad1a74e91b8bc4",
+      "generatedAt": "2026-12-23T23:15:06.524Z"
     },
     "semicircle-decay-sim": {
       "title": "足裏形状付きロッキング解析",
@@ -5089,42 +5089,42 @@
       "generatedAt": "2026-10-24T04:47:37.319Z"
     },
     "2026_10_24": {
-      "title": "ニュース連動の現象救助ダンジョン",
-      "summary": "入力したニュースや公開RSSの見出しを迷宮の色・敵・観測ノートに反映し、仲間と3階を探索する一人用ブラウザーゲーム。ターン制の戦闘や現実地点での選択に加え、地域・環境・交通・科学のニュースをGitHub Actionsで6時間ごとに集め、出典付きで確認できます。",
-      "detail": "こいつは、現実の出来事や小さなニュースを手がかりに、毎回姿の変わる迷宮を探索する一人用ブラウザーゲームだ。中では入力したニュースが迷宮の色や出現する現象、観測ノートに反映され、プレイヤーの一手ごとに仲間と敵も動くターン制で進む。現象を観測して倒せば最大3体まで仲間になり、各階の「現実地点」では記事の見出し・配信元・日時・出典リンクを確認できる。そこでの進み方の選択は、次の階の関連タイプ数や強さに影響する仕組みだな。地域・環境・交通・科学の公開RSSはGitHub Actionsが6時間ごとに集め、事件や事故などの見出しは除外し、取得に失敗しても直前のデータを残す。ただし記事本文を確認したとは扱わず、ゲーム内の選択も記事への賛否を示すものではない。",
-      "closingRemark": "記事本文を抱え込まず、出典への道筋を残す現実地点か。迷宮の外に確かめる余地を置いたのは、調査隊らしい慎重さだな。",
+      "title": "ニュース迷宮探索ゲーム",
+      "summary": "現実の現象やニュースを手がかりに、毎回異なる迷宮を進む一人用ブラウザーゲーム。入力ニュースや6時間ごとに集める公開RSSが迷宮の色や出現する現象に反映され、仲間を集めて3階からの脱出を目指します。記事本文は保存せず、見出しと出典を確認できます。",
+      "detail": "こいつは、現実の現象や小さなニュースを手がかりに、形の変わる迷宮を探索する一人用ブラウザーゲームだ。中ではターン制の移動と戦闘、仲間や空腹、アイテムを扱い、入力したニュースや地域・環境・交通・科学のRSSが迷宮の色や出現する現象、観測ノートに反映される。敵を観測して仲間に加え、3階から脱出すれば調査成功ってわけだ。各階の現実地点ではRSS見出し・配信元・日時・出典を確認でき、記事本文を読んだかのようには扱わない。ニュースはGitHub Actionsで6時間ごとに収集し、事件や事故などの見出しを除外、取得に失敗した場合は直前のデータを残す。探索設計は『赤の救助隊』の逆コンパイル研究を参考にしているが、READMEによれば同作のコードや素材は使っていない。",
+      "closingRemark": "記事本文は迷宮に持ち込まず、見出しと出典だけを置いていく。調査隊にしちゃ、なかなか慎重な荷造りだな。",
       "features": [
         "入力ニュースが迷宮の色や現象、観測ノートに反映される",
-        "ターン制で探索し、観測した現象を最大3体まで仲間にできる",
-        "現実地点で記事の見出し・配信元・日時・出典リンクを確認できる",
-        "公開RSSを6時間ごとに自動収集し、事件・事故などの見出しを除外する",
-        "地域・環境・交通・科学のテーマがゲーム内の副効果にも反映される"
+        "仲間の勧誘や空腹、アイテムを含むターン制探索",
+        "現実地点でRSS見出し・配信元・日時・出典を表示",
+        "公開RSSを6時間ごとに自動収集し、不適切な見出しを除外",
+        "3階から脱出すると調査成功"
       ],
       "technologies": [
         "JavaScript",
         "HTML",
         "CSS",
-        "Canvas API",
-        "GitHub Actions",
+        "Canvas",
         "RSS",
-        "GitHub Pages"
+        "GitHub Actions",
+        "LocalStorage"
       ],
       "categories": [
         "ブラウザーゲーム",
+        "ターン制探索",
         "ローグライク",
-        "ニュース連動",
-        "探索ゲーム"
+        "ニュース"
       ],
-      "status": "試作",
+      "status": "完成品",
       "confidence": "high",
       "summaryStyleVersion": "keeper-spoken-v5-individual-closing",
       "sourceRepositoryId": 1431824671,
-      "sourcePushedAt": "2026-12-23T13:39:29Z",
+      "sourcePushedAt": "2026-12-23T22:52:23Z",
       "sourceDefaultBranch": "main",
       "sourceMetadata": {
         "repositoryId": 1431824671,
         "name": "2026_10_24",
-        "pushedAt": "2026-12-23T13:39:29Z",
+        "pushedAt": "2026-12-23T22:52:23Z",
         "description": "",
         "topics": [],
         "homepage": "",
@@ -5134,8 +5134,8 @@
         "fork": false,
         "language": "JavaScript"
       },
-      "sourceFingerprint": "7280beaf2a43768a013b0d4508823d4be020661c958d0298781786c1e081969a",
-      "generatedAt": "2026-12-23T14:02:04.342Z"
+      "sourceFingerprint": "b0e9223093cf45f90b36b4f111607a0e4cd3ab2bc5f6bea70bfa98dccc7d39e4",
+      "generatedAt": "2026-12-23T23:14:20.896Z"
     },
     "2026_10_24_2": {
       "title": "協調実験つきボクセルサバイバル",
@@ -5583,15 +5583,16 @@
       "generatedAt": "2026-12-14T14:30:50.753Z"
     },
     "layer-workbench": {
-      "title": "ブラウザ版3Dプリント準備室",
-      "summary": "OrcaSlicerのスライス機能をブラウザで使えるようにする、個人向けの3Dプリント準備ワークスペースだ。WebAssemblyエンジン候補はビルドとAPI・Nodeテストを通過しているが、ブラウザ画面との接続やデプロイ検証はまだ残っている。",
-      "detail": "こいつは、デスクトップのOrcaSlicerに近い設定やスライス結果を保ちながら、ブラウザで3Dプリントの準備を進めるための作業場だ。中では上流のC++スライサーをWebAssemblyで動かす方針を取り、v2.5.0のエンジン候補はビルド、API適合性、非同期バインディング、Nodeでの一連のテストを通過している。画面側にはThree.jsやSTL・OBJ・3MFのローダー、モデルの配置や変形に関わるコードが見える。ただ、READMEは画面をまだ表示用の殻と説明しており、コード抜粋とは食い違いがあるため、実際にどこまで使えるかは断定できない。エンジンがブラウザ画面につながったことや、GitHub Pagesでの動作、デスクトップ版との完全な機能・G-code一致も確認済みではない。",
-      "closingRemark": "直近の記録は、球体でオーバーハング速度の応答を調べ、設定トークンも点検している。大物を動かす前に、まず数字の癖を見ている段階らしい。",
+      "title": "ブラウザー向け3Dプリント作業場",
+      "summary": "OrcaSlicerの動作や互換性を保ちながら、ブラウザーで3Dプリント準備を行うための個人用ワークスペースだ。安定版エンジンの移植を検証中で、画面側はまだスライス処理につながっていない。",
+      "detail": "こいつは、デスクトップ用スライサーOrcaSlicerの設定やスライス結果との互換性をできるだけ保ちつつ、ブラウザーで使える作業場を作るプロジェクトだ。中では上流のC++実装をWebAssembly化し、v2.5.0候補についてビルドやAPI適合性、Nodeでの動作を確認してる。安定版だけを追い、検証が通るまでは対応バージョンを進めない方針だな。画面はPrepareワークスペースを目指していて、現状はSTL・3MF・OBJファイルの一覧表示までで、形状の表示やエンジン実行、スライスはまだ接続されていない。ブラウザー公開にはSharedArrayBuffer用の分離設定も必要だが、GitHub Pagesでの実運用は未検証。完成した移植というより、互換性を一つずつ確かめている段階ってところだ。",
+      "closingRemark": "最近の記録はオーバーハング判定の検証が続く。画面のスライスボタンより、まず壁の判定が忙しいらしい。",
       "features": [
-        "OrcaSlicer v2.5.0由来のWebAssemblyエンジン候補を検証",
-        "STL・OBJ・3MFのローダーやモデル操作に関わる画面コードがある",
-        "上流の安定版を日次確認し、新版を追跡するGitHub Actions",
-        "ブラウザ統合、デプロイ、デスクトップとの完全な互換性は未確認"
+        "OrcaSlicer v2.5.0のWebAssemblyエンジン候補を検証",
+        "STL・3MF・OBJファイルを選択して一覧表示",
+        "上流の安定版のみを追跡する方針",
+        "新しい安定版を検出して追跡Issueを作る日次ワークフロー",
+        "エンジン互換性や機能差を監査資料で記録"
       ],
       "technologies": [
         "JavaScript",
@@ -5600,25 +5601,25 @@
         "WebAssembly",
         "C++",
         "OrcaSlicer",
-        "one-slicer-api",
-        "GitHub Actions"
+        "GitHub Actions",
+        "GitHub Pages"
       ],
       "categories": [
         "3Dプリント",
-        "スライサー",
-        "Webアプリ",
-        "WebAssembly"
+        "ブラウザーツール",
+        "WebAssembly",
+        "互換性検証"
       ],
-      "status": "ツール",
-      "confidence": "medium",
+      "status": "実験",
+      "confidence": "high",
       "summaryStyleVersion": "keeper-spoken-v5-individual-closing",
       "sourceRepositoryId": 1453622619,
-      "sourcePushedAt": "2026-12-23T13:39:35Z",
+      "sourcePushedAt": "2026-12-23T22:40:29Z",
       "sourceDefaultBranch": "main",
       "sourceMetadata": {
         "repositoryId": 1453622619,
         "name": "layer-workbench",
-        "pushedAt": "2026-12-23T13:39:35Z",
+        "pushedAt": "2026-12-23T22:40:29Z",
         "description": "",
         "topics": [],
         "homepage": "",
@@ -5628,8 +5629,8 @@
         "fork": false,
         "language": "JavaScript"
       },
-      "sourceFingerprint": "442a519b7433a0249073f92ffdb0e36cefb1a8f2309f4f5d34e1ca7b4a898756",
-      "generatedAt": "2026-12-23T14:01:51.012Z"
+      "sourceFingerprint": "9b2b50bd8abc48518d22639d9954913fe8adef68d6e305b6ee71d48e88f293e3",
+      "generatedAt": "2026-12-23T23:14:44.220Z"
     },
     "atoms3r-camera-pipeline": {
       "title": "AtomS3Rカメラ遅延検証",
@@ -5782,42 +5783,43 @@
       "generatedAt": "2026-11-25T08:51:37.489Z"
     },
     "pcb-workbench": {
-      "title": "基板設計・製造レビュー環境",
-      "summary": "ブラウザーでの基板設計と、EasyEDA Proを使った検証・製造レビュー用データの作成を支援するワークベンチ。独立したJSON編集やKiCadによる検査も試せるが、出力はレビュー用で、製造承認済みではありません。",
-      "detail": "こいつは、基板設計の確認から製造レビュー用データの作成までを支援するワークベンチだ。中では、ブラウザーの設計画面やEasyEDA ProのAPI連携を使い、ERC・DRCの結果確認や、Gerber、BOM、CPLなどをまとめたレビュー用ZIPの生成をしてる。独立したJSON設計をKiCadへ変換する経路もあり、ガーバーやドリルの確認、設計データとの照合を試せる。AI生成パッチの適用にも対応するが、変更内容の監査や独立した検証が前提になる。READMEでは現状をREVIEW ONLYとしており、任意の設計が製造可能だとか、発注準備が整うとは保証していない。要するに、作ってそのまま発注する道具ではなく、問題を見つけてレビューするための環境ってところだな。",
-      "closingRemark": "出力ZIPにはDO_NOT_ORDERの目印まで入る。ここでは、発注を急がないのも設計のうちってわけだ。",
+      "title": "JLCPCB向けPCB設計レビュー基盤",
+      "summary": "ブラウザでPCB設計や配置、配線の下書きを作り、JLCPCB向け製造レビューを検証するワークスペースだ。EasyEDA Pro連携やBOM/CPL・Gerber生成、ERC/DRC、ファイル改ざん防止などを一段にまとめている。",
+      "detail": "こいつは、ブラウザを中心にPCB設計と製造前レビューを進めるためのワークスペースだ。中では抵抗やコンデンサの配置、論理ネット、手動配線、回路図エディタ、EasyEDA Proのローカルブリッジを扱い、独立したNode/Bun経路からKiCad向け候補を生成している。JLCPCB向けにはレビュー用ZIP、BOM/CPL、Gerberやドリル、STEP、ネットリスト、SHA-256を束ねたマニフェストを作り、製造面の差分や不足を確認できる。KiCadによる独立検証、ERC/DRC、配線やドリル寸法の照合も組み込まれているが、現状はv0.8.0のREVIEW ONLYだ。任意の設計に対する製造承認や発注可能性は確認できないという制約が明確になっている。",
+      "closingRemark": "レビューデータはかなり丁寧に束ねるが、結局のところ「出荷していい」には一歩引いたままだ。",
       "features": [
-        "ブラウザー上で部品配置や論理ネットを編集し、JSONで保存・読み込みできる",
-        "EasyEDA Proと連携してERC・DRCを実行し、結果をJSONに保存できる",
-        "製造レビュー用ZIPにGerber、BOM、CPL、ハッシュ情報や警告をまとめる",
-        "JSONからKiCad候補を生成し、設計との照合や独立検証を行う開発経路がある",
-        "製造向け出力はレビュー専用で、発注可能な完成データとしては承認されていない"
+        "ブラウザ上でPCB配置、論理ネット、配線を編集できる",
+        "EasyEDA Proのローカルブリッジ経由で検証とエクスポートを実行する",
+        "JLCPCB向けレビューZIPとBOM/CPL、Gerber、ドリル情報を生成する",
+        "SHA-256マニフェストで生成物と参照ソースの対応を記録する",
+        "KiCad 10によるERC/DRCと製造物の独立検証ゲートを持つ"
       ],
       "technologies": [
         "JavaScript",
+        "TypeScript",
         "Python",
-        "Bun",
         "React",
-        "EasyEDA Pro API",
-        "KiCad",
-        "Circuit JSON",
-        "JLCPCB"
+        "Node.js",
+        "Bun",
+        "KiCad 10",
+        "EasyEDA Pro"
       ],
       "categories": [
         "PCB設計",
         "製造レビュー",
-        "開発ツール"
+        "ブラウザツール",
+        "EasyEDA連携"
       ],
-      "status": "ツール",
+      "status": "試作",
       "confidence": "high",
       "summaryStyleVersion": "keeper-spoken-v5-individual-closing",
       "sourceRepositoryId": 1471086401,
-      "sourcePushedAt": "2026-12-23T13:40:37Z",
+      "sourcePushedAt": "2026-12-23T22:45:33Z",
       "sourceDefaultBranch": "main",
       "sourceMetadata": {
         "repositoryId": 1471086401,
         "name": "pcb-workbench",
-        "pushedAt": "2026-12-23T13:40:37Z",
+        "pushedAt": "2026-12-23T22:45:33Z",
         "description": "",
         "topics": [],
         "homepage": "",
@@ -5827,8 +5829,8 @@
         "fork": false,
         "language": "JavaScript"
       },
-      "sourceFingerprint": "015e53dd684281effe8127a9aa37b73a52d47d827c9816c7b21400cf35f85fc9",
-      "generatedAt": "2026-12-23T14:01:38.531Z"
+      "sourceFingerprint": "0a6fb81e547a7c2f088fdbbd91fceaf3dc98dca15a31902f0888bc677948bc08",
+      "generatedAt": "2026-12-23T23:14:34.021Z"
     },
     "triple-formation-battle": {
       "title": "三機編隊バトル試作",
@@ -6077,43 +6079,42 @@
       "generatedAt": "2026-12-03T07:49:39.934Z"
     },
     "atoms3r-cam-state-estimation": {
-      "title": "AtomS3R-CAM姿勢推定",
-      "summary": "AtomS3R-CAM単体で姿勢推定を行い、計算資源を残しながら将来的な自己位置推定も探る開発プロジェクト。IMUとカメラの診断やホスト回帰を段階的に進め、従来手法と小型NNを実機の負荷も含めて比べる方針だ。",
-      "detail": "こいつは、AtomS3R-CAM単体で姿勢を推定し、余力があれば自己位置推定まで進めるための開発プロジェクトだ。中ではESP32-S3上のIMU処理を軸に、カメラ診断や画像特徴の追跡、時刻付き姿勢履歴などを段階ごとに切り分けている。精度だけでなくCPUやRAM、PSRAM、カメラを使える余裕も見ながら、従来の幾何学・信号処理と小型NNを公平に比べる考え方だな。PCは開発や評価に使えるが、推論と状態推定は最終的に実機単体で行い、他のアプリから再利用できるモジュールを目指している。ESP32-S3ビルドとホスト回帰の成功は記録されている一方、実機ベンチマークや実画像追跡、視覚慣性融合、学習済みモデルはまだ確認・実施されていない。数値目標も暫定で、実測値とは分けて読む必要がある。",
-      "closingRemark": "ホスト回帰は先へ進んでいるが、実機のカメラと融合の答えはまだこれからだ。数字も、現場を見てからだな。",
+      "title": "AtomS3R-CAM姿勢推定の研究",
+      "summary": "AtomS3R-CAM単体での姿勢推定を目指し、計算資源を測りながらIMUとカメラの処理を段階的に検証するプロジェクトだ。PlatformIOの複数ビルド環境とホスト回帰テストで、診断や比較を進められる。",
+      "detail": "こいつは、AtomS3R-CAM単体で姿勢を推定し、余力があれば自己位置推定にも広げるための研究プロジェクトだ。中ではESP32-S3上でIMUの姿勢推定を動かしつつ、カメラ診断、画像追跡、時刻付き姿勢履歴などを段階別に試せるよう、PlatformIOのビルド環境を分けている。CPUやRAM、遅延といった負荷も見ながら、従来手法と小型ニューラルネットワークを公平に比べる方針だ。ホスト回帰テストとESP32-S3向けビルドの成功は記録されているが、実画像での追跡、実機ベンチマーク、視覚慣性融合、学習済みモデルはまだ確認されていない。数値目標も実測値ではないから、現状は完成した推定器というより、実機で確かめるための検証基盤ってところだな。",
+      "closingRemark": "カメラ単独からIMUとの組み合わせまで比較環境は揃いつつあるが、実画像での追跡結果はこれからだ。まずは診断の段取りが先に整ったらしい。",
       "features": [
-        "AtomS3R-CAM単体でのIMU姿勢推定を直近の目標にしている",
-        "カメラ診断や画像特徴追跡を独立した段階で検証",
-        "CPU・RAM・PSRAMなどの余力も含めて方式を比較",
-        "従来手法と小型NNを公平に評価する方針",
-        "ESP32-S3ビルドとホスト回帰の成功を記録"
+        "AtomS3R-CAM単体での姿勢推定を主目標にしている",
+        "IMUとカメラの診断用ビルド環境を段階別に分離",
+        "CPU・メモリ・遅延などの資源負荷も評価対象",
+        "ホスト回帰テストとESP32-S3向けビルドを実施",
+        "推論・状態推定は実機単体で行う方針"
       ],
       "technologies": [
         "C++",
         "PlatformIO",
-        "ESP32-S3",
         "Arduino",
-        "PSRAM",
+        "ESP32-S3",
+        "M5Stack AtomS3R-CAM",
         "M5GFX",
-        "M5Unified",
-        "IMU"
+        "M5Unified"
       ],
       "categories": [
+        "組み込み",
         "姿勢推定",
-        "組み込み開発",
         "コンピュータビジョン",
-        "研究・試作"
+        "研究・実験"
       ],
       "status": "実験",
       "confidence": "high",
       "summaryStyleVersion": "keeper-spoken-v5-individual-closing",
       "sourceRepositoryId": 1504432138,
-      "sourcePushedAt": "2026-12-23T13:17:04Z",
+      "sourcePushedAt": "2026-12-23T22:15:53Z",
       "sourceDefaultBranch": "main",
       "sourceMetadata": {
         "repositoryId": 1504432138,
         "name": "atoms3r-cam-state-estimation",
-        "pushedAt": "2026-12-23T13:17:04Z",
+        "pushedAt": "2026-12-23T22:15:53Z",
         "description": "",
         "topics": [],
         "homepage": "",
@@ -6123,8 +6124,8 @@
         "fork": false,
         "language": "C++"
       },
-      "sourceFingerprint": "46da3a637305961761db2abbb3fe5f977e51ba510eb749c6a25d382d1f5421da",
-      "generatedAt": "2026-12-23T14:02:14.019Z"
+      "sourceFingerprint": "afb2f734910e7b18dea8cca2f21d5904e28a503214159b58466b9a338000b3cf",
+      "generatedAt": "2026-12-23T23:14:54.757Z"
     }
   },
   "repositoryCount": 124
