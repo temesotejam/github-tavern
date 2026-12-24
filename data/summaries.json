@@ -1,23 +1,23 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-24T06:24:43.409Z",
+  "generatedAt": "2026-12-24T18:57:25.381Z",
   "repositories": {
     "github-tavern": {
-      "title": "公開リポジトリ探索端末",
-      "summary": "temesotejamの公開GitHubリポジトリを、酒場の記録をめくるように検索・閲覧できる個人向けポータル。Copilotによる日本語紹介とREADMEからの暫定説明を備え、更新分を定期的に解析します。",
-      "detail": "こいつは、temesotejamが公開しているGitHubリポジトリを、酒場の依頼記録になぞらえて探す個人向けポータルだ。ブラウザ側ではGitHub APIから一覧を取り、名前や説明、Topics、言語、Copilot要約を横断検索して、分類や更新順で絞り込める。選んだカードでは概要を表示し、説明がまだない新しいリポジトリにはREADMEから短い暫定紹介を出す。説明データはGitHub Actionsが6時間ごとに確認し、更新のあったリポジトリをCopilot CLIで解析して保存する仕組みで、定期実行は一度に最大8件だ。GitHub Pagesで動く静的サイトで、公開APIだけを読み、リポジトリへの書き込み操作はしない。探す画面と説明を育てる裏方を分けたアーカイブ端末ってところだな。",
-      "closingRemark": "定期便は一度に8件まで。急ぎの客には手動実行の口も残してある、なかなか現実的な帳簿だ。",
+      "title": "公開リポジトリ探索酒場",
+      "summary": "GitHubの公開リポジトリを酒場風の画面から検索・閲覧する個人向けポータル。リポジトリ情報を横断検索でき、READMEなどを根拠にしたCopilotの日本語説明や、未解析時のREADMEプレビューも表示します。",
+      "detail": "こいつは、temesotejamが公開しているGitHubリポジトリを、酒場を巡るような画面から探して選ぶための個人ポータルだ。中ではGitHub APIから公開情報を取得し、名前や説明、Topics、言語、Copilot要約をまとめて検索できる。カードを選べば概要が見られ、解析済みならREADMEや設定、ファイル構成などを根拠にした日本語説明も表示する。新しいリポジトリにはREADMEから短い暫定説明を出し、Actionsが6時間ごとに更新分を確認して、Copilot CLIで要約を更新する仕組みだな。静的なGitHub Pagesとして動き、サイト側は公開APIの読み取りに限られる。Private Repositoryや書き込み操作は扱わない。",
+      "closingRemark": "定期解析は一度に最大8件。酒場の帳簿も、更新が多ければ何度かに分けて追いつく仕立てだ。",
       "features": [
-        "公開リポジトリをGitHub APIから自動取得",
-        "名前・説明・Topics・言語・Copilot要約を横断検索",
-        "カード選択で概要を表示し、カテゴリや更新順で絞り込み",
-        "Copilot未解析のリポジトリにはREADME由来の暫定説明を表示",
-        "GitHub Actionsが更新分を定期解析し、要約データを更新"
+        "公開リポジトリをGitHub APIから取得",
+        "名前・説明・Topics・言語・要約を横断検索",
+        "技術領域ごとの簡易分類とカード別の概要表示",
+        "READMEから未解析リポジトリの暫定説明を生成",
+        "GitHub ActionsとCopilot CLIで要約を定期更新"
       ],
       "technologies": [
         "JavaScript",
-        "CSS",
         "HTML",
+        "CSS",
         "GitHub API",
         "GitHub Actions",
         "GitHub Copilot CLI",
@@ -25,19 +25,19 @@
       ],
       "categories": [
         "Web・ツール",
-        "GitHub",
-        "リポジトリ検索"
+        "GitHub管理",
+        "検索・アーカイブ"
       ],
       "status": "ツール",
       "confidence": "high",
       "summaryStyleVersion": "keeper-spoken-v5-individual-closing",
       "sourceRepositoryId": 1356723072,
-      "sourcePushedAt": "2026-12-23T23:15:09Z",
+      "sourcePushedAt": "2026-12-24T06:24:45Z",
       "sourceDefaultBranch": "main",
       "sourceMetadata": {
         "repositoryId": 1356723072,
         "name": "github-tavern",
-        "pushedAt": "2026-12-23T23:15:09Z",
+        "pushedAt": "2026-12-24T06:24:45Z",
         "description": "",
         "topics": [],
         "homepage": "",
@@ -47,8 +47,8 @@
         "fork": false,
         "language": "JavaScript"
       },
-      "sourceFingerprint": "1a2c570a876454f0a112e4e9eeabf517ed29c7b35e0760181004bae584f9bfe8",
-      "generatedAt": "2026-12-24T06:24:43.409Z"
+      "sourceFingerprint": "b9e0129377fb138422ae860958101e50382b0f1d356b16c04412ccfe97a09d15",
+      "generatedAt": "2026-12-24T18:57:25.381Z"
     },
     "semicircle-decay-sim": {
       "title": "足裏形状付きロッキング解析",
@@ -300,42 +300,43 @@
       "generatedAt": "2026-09-04T10:52:42.974Z"
     },
     "spike-rt-web-toolkit": {
-      "title": "SPIKE Prime Hub向けSPIKE-RT Web開発基盤",
-      "summary": "SPIKE-RTアプリをブラウザ上で編集、ビルド、Hubへ書き込むためのツールキットだ。GitHub ActionsとGitHub Pages、WebUSB、Web Serialを組み合わせ、差分ビルドや実行ログ確認まで一続きで扱える。",
-      "detail": "こいつは、Cで書いたSPIKE-RTアプリをブラウザから編集し、LEGO SPIKE Prime Hubへ書き込んで、動作ログまで確認するための開発基盤だ。中ではGitHub Actionsが複数のapps以下のアプリをビルドし、ソースと設定のSHA-256で変更を判定して差分ビルドや既存成果物の再利用をしている。GitHub PagesからはWebUSBとDfuSeで0x08008000へasp.binを書き込み、Web Serialで115200 bpsのUSBシリアルログを確認できる。button、motor、LED表示などの収録アプリもあり、新しい課題をサンプルから複製する仕組みも備えている。WindowsではDFUデバイスへのWinUSB設定を案内する一方、通常起動中のHubドライバは変えない設計だ。EXEのコピーは含まず、外部Releaseへの導線を置いている点も実装上の特徴で、未設定端末へのドライバ割り当て経路だけは最終実機確認待ちというわけだ。",
-      "closingRemark": "ブラウザからHubを直接動かせる一方、Windows側のドライバ確認だけは実機報告がまだ残っている。",
+      "title": "SPIKE-RTのブラウザ開発基盤",
+      "summary": "SPIKE Prime Hub向けSPIKE-RTアプリを、ブラウザ上で編集・ビルド・書き込み・ログ確認できるツールキットだ。GitHub Actionsの差分ビルド、GitHub Pages、WebUSB、Web Serialを組み合わせている。",
+      "detail": "こいつはSPIKE-RTのCアプリをブラウザ中心で作り、実機へ届けるための開発基盤だ。apps/に置いたソースをGitHub Actionsでビルドし、変更があったアプリだけを再構築する仕組みになっている。GitHub Pages上のプログラム選択画面からWebUSB DfuSeでSPIKE Prime Hubへasp.binを書き込み、実行中のUSBシリアルログは115200 bpsでブラウザに表示できる。各アプリは最小構成ならフォルダと同名のCファイルだけで追加できるため、サンプルや課題を分けて管理しやすい。実機のEnd-to-End書き込みやログ確認は確認済みだが、未設定Windowsでの新規WinUSB割り当てだけは追加実機確認が残っている。",
+      "closingRemark": "差分ビルドまで整えた後は、結局HubをUSBへ差す最後の一手だ。",
       "features": [
-        "apps配下のCソースをGitHub Actionsで一括ビルド",
-        "SHA-256を使った差分ビルドと既存ファームウェアの再利用",
-        "WebUSBとDfuSeによるSPIKE Prime HubへのDFU書き込み",
-        "Web Serialで115200 bpsのSPIKE-RTログをブラウザ表示",
-        "課題をサンプルアプリから複製して編集・ビルド"
+        "複数のCアプリをGitHub Actionsで一括ビルド",
+        "ソース変更に応じた差分ビルドと成果物再利用",
+        "ブラウザからWebUSBでDFU書き込み",
+        "Web Serialで115200 bpsの実行ログを確認",
+        "課題用アプリの複製と自動ビルド"
       ],
       "technologies": [
         "C",
-        "JavaScript",
-        "WebUSB",
-        "Web Serial API",
-        "DfuSe",
+        "SPIKE-RT",
         "GitHub Actions",
         "GitHub Pages",
-        "SPIKE-RT"
+        "WebUSB",
+        "DfuSe",
+        "Web Serial",
+        "JavaScript"
       ],
       "categories": [
-        "Web開発ツール",
-        "組込み開発",
-        "ファームウェア配布"
+        "ファームウェア開発",
+        "Webツール",
+        "教育教材",
+        "ビルド自動化"
       ],
       "status": "ツール",
       "confidence": "high",
       "summaryStyleVersion": "keeper-spoken-v5-individual-closing",
       "sourceRepositoryId": 1341511616,
-      "sourcePushedAt": "2026-12-24T06:06:28Z",
+      "sourcePushedAt": "2026-12-24T12:00:35Z",
       "sourceDefaultBranch": "main",
       "sourceMetadata": {
         "repositoryId": 1341511616,
         "name": "spike-rt-web-toolkit",
-        "pushedAt": "2026-12-24T06:06:28Z",
+        "pushedAt": "2026-12-24T12:00:35Z",
         "description": "",
         "topics": [],
         "homepage": "",
@@ -345,8 +346,8 @@
         "fork": false,
         "language": "C"
       },
-      "sourceFingerprint": "e631321a2df607ee119e2c04e0a515506011b83be300b643b8b28f1cd418e032",
-      "generatedAt": "2026-12-24T06:23:46.248Z"
+      "sourceFingerprint": "c64e6bbec31e64b8b83c5c0997602b5010ed2a34a7d7f99515855654fea7cd1d",
+      "generatedAt": "2026-12-24T18:57:16.416Z"
     },
     "reaction-wheel-rocker-baseline-sim": {
       "title": "反応ホイール機体の基準シミュレータ",
@@ -5582,43 +5583,43 @@
       "generatedAt": "2026-12-14T14:30:50.753Z"
     },
     "layer-workbench": {
-      "title": "ブラウザー版3Dプリント準備室",
-      "summary": "OrcaSlicerのスライス機能をブラウザーで使えるようにする、個人向けの3Dプリント準備環境。安定版を追いながらC++エンジンのWebAssembly化を進めているが、候補エンジンの検証と実際の画面への接続はまだ別段階だ。",
-      "detail": "こいつは、デスクトップのOrcaSlicerに近い環境をブラウザーで使えるようにする、個人向けの3Dプリント準備室だ。中では上流のC++スライサーを優先してWebAssembly化し、設定やプロジェクトとの互換性を保てるか検証してる。v2.5.0のヘッドレスエンジン候補はビルドやAPI適合性、Nodeでのスモークテストを通過した一方、公開画面はまだ準備ワークスペースの外枠で、ファイル一覧表示まで。モデルの読み込み・表示やエンジン実行、スライスは画面につながっていない。最新の作業ではArachneのオーバーハング壁生成も個別に調べているが、デスクトップ版との完全な機能・G-code一致やブラウザー公開の準備が整ったわけじゃない。",
-      "closingRemark": "エンジン候補は試験を通ったが、画面はまだスライスしない。刃は研げた、という段階だな。",
+      "title": "ブラウザー向け3Dプリント作業台",
+      "summary": "3Dプリント準備をブラウザーで行うための個人向けワークスペース。OrcaSlicerのC++スライス処理をWebAssemblyで活用する候補を検証しつつ、デスクトップ版との互換性を保つことを目指している。",
+      "detail": "こいつは、デスクトップ版スライサーの設定やプロジェクトとの互換性をなるべく保ちながら、ブラウザーで3Dプリントの準備をするための作業場だ。中では独自のスライサーを書き直すより、OrcaSlicerのC++実装をWebAssemblyで使う方針を取ってる。v2.5.0のエンジン候補はビルドとAPI適合性、非同期バインディング、Node上のスモークテストを通過している。公開画面はPrepareワークスペースへ作り直している最中で、選んだSTL・3MF・OBJファイルの一覧表示はできるが、READMEによれば形状表示やスライス実行などの接続はまだだ。安定版だけを追い、検証なしに対応バージョンを進めない慎重な作りだな。",
+      "closingRemark": "新しい安定版を見つけても、検証が済むまでは基準バージョンを動かさない。更新通知よりブレーキのほうが先に用意されてるわけだ。",
       "features": [
-        "上流の安定版リリースを基準に追跡し、更新時は互換性を検証する",
-        "OrcaSlicer v2.5.0のヘッドレスWebAssemblyエンジン候補を検証済み",
-        "公開画面は準備ワークスペースの外枠で、スライス機能は未接続",
-        "Arachneのオーバーハング壁生成を調査中",
-        "GitHub Actionsで安定版リリースを定期確認"
+        "ブラウザーでの3Dプリント準備を目指す個人向けワークスペース",
+        "STL・3MF・OBJファイルの選択と一覧表示",
+        "OrcaSlicer v2.5.0のWebAssemblyエンジン候補を検証",
+        "上流の安定版を定期確認し、新版発見時は追跡Issueを作成",
+        "互換性検証を通過するまで統合基準や公開版を自動更新しない"
       ],
       "technologies": [
         "JavaScript",
         "Python",
+        "Three.js",
+        "OrcaSlicer",
         "C++",
         "WebAssembly",
-        "OrcaSlicer",
-        "Three.js",
         "GitHub Actions",
         "GitHub Pages"
       ],
       "categories": [
         "3Dプリント",
         "スライサー",
-        "ブラウザーアプリ",
+        "Webアプリ",
         "WebAssembly"
       ],
-      "status": "試作",
+      "status": "実験",
       "confidence": "high",
       "summaryStyleVersion": "keeper-spoken-v5-individual-closing",
       "sourceRepositoryId": 1453622619,
-      "sourcePushedAt": "2026-12-24T05:39:58Z",
+      "sourcePushedAt": "2026-12-24T18:40:12Z",
       "sourceDefaultBranch": "main",
       "sourceMetadata": {
         "repositoryId": 1453622619,
         "name": "layer-workbench",
-        "pushedAt": "2026-12-24T05:39:58Z",
+        "pushedAt": "2026-12-24T18:40:12Z",
         "description": "",
         "topics": [],
         "homepage": "",
@@ -5628,8 +5629,8 @@
         "fork": false,
         "language": "JavaScript"
       },
-      "sourceFingerprint": "2a679d256203bed3a8dcf85229086b032793a23a22bb71416f7b05130a1784c9",
-      "generatedAt": "2026-12-24T06:24:21.447Z"
+      "sourceFingerprint": "834d671b8edf1142ff4b1d23903b1033ad5fbb01bc2eda14c73d3527492c41b2",
+      "generatedAt": "2026-12-24T18:56:51.804Z"
     },
     "atoms3r-camera-pipeline": {
       "title": "AtomS3Rカメラ遅延検証",
@@ -5782,43 +5783,43 @@
       "generatedAt": "2026-11-25T08:51:37.489Z"
     },
     "pcb-workbench": {
-      "title": "PCB設計と製造レビューの作業台",
-      "summary": "ブラウザでPCB設計を編集し、JLCPCB向けの製造物を生成・検証するためのワークベンチだ。EasyEDA Pro連携、KiCad検証、配線や部品配置の編集機能を備え、結果をレビュー専用バンドルとして保存できる。",
-      "detail": "こいつは、ブラウザ上でPCB設計を扱い、JLCPCB向けの製造レビューまで進めるためのワークベンチだ。中ではEasyEDA Pro Bridgeを使って既存基板を読み込み、スキーマV1のプロジェクトを編集して、部品配置や論理ネット、手動配線を反映している。NodeまたはBunのビルド経路からCircuit JSONをKiCad形式へ変換し、Gerber、BOM、CPLなどを生成する仕組みだ。レビュー中はSHA-256で出力を束ね、ERCやDRC、ファイル構成の不一致を検査することで、見かけ上の成功を製造承認と取り違えないようにしている。主な制約は、各設計を独立に検証しなければならず、現状はレビュー専用で注文可能という位置づけではないことだな。手動配線、銅クリアランス、ドリルなども開発段階の機能が多く、足りない検証は明示的にブロックされる。",
-      "closingRemark": "レビューバンドルはちゃんと作れるが、DO_NOT_ORDERの札まで外れていない限りは、そこまでだ。",
+      "title": "PCB設計と製造レビュー基盤",
+      "summary": "ブラウザでPCB設計を編集し、JLCPCB向けの資料生成やKiCadによる検証まで一貫して確認する試作ワークベースだ。EasyEDA Pro連携や手動配線、AI生成パッチの監査機能も備える。",
+      "detail": "こいつは、ブラウザ上でPCB設計を作り、レビューや製造前の検査まで進めるためのワークベースだ。中ではReactベースのエディターで部品配置やネット編集を行い、Node/Bun経由の変換処理で回路JSONからKiCad向け候補やGerber、BOM、CPLを生成してる。EasyEDA ProのBridge経由では既存基板のDRC・ERC検証やガード付きパッチ適用も可能だ。手動配線やビア、ドリル情報には個別の対応範囲があり、独立監査や不一致検出で失敗時は出力を止める仕組みになっている。v0.8.0でも「REVIEW ONLY」で、Native設計、任意部品、部品回転、製造側の固有制約まで実機生産品質が保証されるわけではない。",
+      "closingRemark": "Gerberが揃っても注文OKとは言わない。ここは設計を止めるゲートを公開しながら、製造承認だけは分けて持っているな。",
       "features": [
-        "ブラウザで部品配置、論理ネット、配線を編集できる",
-        "EasyEDA Pro Bridge経路で既存基板を検査・更新できる",
-        "JLCPCB向けGerber、BOM、CPLとSHA-256マニフェストを生成する",
-        "KiCadのERC・DRCと出力物の整合性を独立検査する",
-        "失敗時に古い生成物を削除し、レビュー専用として失敗を閉じ込める"
+        "ブラウザでスキーマV1形式のPCB設計を作成・保存できる",
+        "EasyEDA Pro Bridgeを介して既存基板のERC/DRC結果を取得できる",
+        "手動配線、ビア、部品配置を編集し、ガード付きJSONパッチを監査できる",
+        "JLCPCB向けGerber、BOM、CPLとハッシュ付きレビュー束を生成できる",
+        "KiCadの独立検証で不一致やブロッカーを検査する"
       ],
       "technologies": [
         "JavaScript",
         "TypeScript",
         "Python",
         "React",
-        "Tscircuit",
-        "circuit-json-to-kicad",
-        "Circuit JSON",
-        "KiCad"
+        "Bun",
+        "KiCad",
+        "EasyEDA",
+        "JLCPCB"
       ],
       "categories": [
         "PCB設計",
         "製造レビュー",
         "ブラウザツール",
-        "開発ワークベンチ"
+        "開発基盤"
       ],
       "status": "試作",
       "confidence": "high",
       "summaryStyleVersion": "keeper-spoken-v5-individual-closing",
       "sourceRepositoryId": 1471086401,
-      "sourcePushedAt": "2026-12-24T05:42:54Z",
+      "sourcePushedAt": "2026-12-24T18:45:47Z",
       "sourceDefaultBranch": "main",
       "sourceMetadata": {
         "repositoryId": 1471086401,
         "name": "pcb-workbench",
-        "pushedAt": "2026-12-24T05:42:54Z",
+        "pushedAt": "2026-12-24T18:45:47Z",
         "description": "",
         "topics": [],
         "homepage": "",
@@ -5828,8 +5829,8 @@
         "fork": false,
         "language": "JavaScript"
       },
-      "sourceFingerprint": "5d3cacf032a0468e83609e6adbf07fef202431257308a38bb0e9661722461998",
-      "generatedAt": "2026-12-24T06:24:11.023Z"
+      "sourceFingerprint": "e2cef3e3153b9510664f642048c239aaf358f6f6c28fda6db9bf7115c26b008f",
+      "generatedAt": "2026-12-24T18:56:41.262Z"
     },
     "triple-formation-battle": {
       "title": "三機編隊バトル試作",
@@ -6078,43 +6079,43 @@
       "generatedAt": "2026-12-03T07:49:39.934Z"
     },
     "atoms3r-cam-state-estimation": {
-      "title": "AtomS3R-CAM姿勢推定の研究",
-      "summary": "AtomS3R-CAM単体で姿勢推定を行い、将来的な自己位置推定も見据えて計算資源の余力を調べる開発プロジェクト。IMUとカメラの診断ビルドやホスト回帰を揃え、実機での統合に向けた検証を段階的に進めている。",
-      "detail": "こいつは、AtomS3R-CAMだけで姿勢を推定し、余力があれば自己位置推定まで広げるための開発だ。中ではESP32-S3上のIMU処理を基準に、カメラ診断、PSRAM共有プール、独立タスク、非同期ログなどを別々のビルド環境で比べられるようにしてる。研究コードでは、遅延した視覚観測や欠損時の影響、姿勢履歴、ゲージ射影などもホスト回帰で調べている。精度だけでなくCPU、メモリ、更新周期、遅延も見ながら、他のアプリから再利用できる形を目指しているわけだ。ただし実機統合や実画像追跡、視覚慣性融合、学習済みモデルはまだ確認されておらず、数値目標も実測値ではない。",
-      "closingRemark": "圧縮QR行から物理軸の情報を取り戻すところまで調べてるが、実機での答え合わせはこれからだな。",
+      "title": "AtomS3R-CAM姿勢推定",
+      "summary": "AtomS3R-CAM単体で姿勢推定を行い、将来的には自己位置推定も目指す開発プロジェクト。IMUとカメラの診断を分けて比較し、精度だけでなくCPU・メモリ・遅延などの余力も確かめられる構成だ。",
+      "detail": "こいつはAtomS3R-CAM単体で姿勢を推定し、先々は自己位置推定まで進められるかを調べるプロジェクトだ。中ではIMUの基準処理とカメラ診断を分け、PSRAM共有プールや独立タスク、非同期ログなどを段階的に比較できるようにしてる。整数SAD追跡や3D回転射影、時刻付き姿勢履歴にはホスト回帰テストがあり、精度だけでなくCPU・メモリ・カメラ利用の余力も評価する方針だ。推論と状態推定は実機単体で行う設計だが、現時点で実機統合や実画像追跡、ベンチマーク、視覚慣性融合、学習済みモデルは未確認または未実施。数値目標も暫定値で、実測結果とは分けて読む必要があるな。",
+      "closingRemark": "射影のホスト回帰は整ってきたが、実機での追跡はまだこれから。机上の確認が先に進んでる段階だな。",
       "features": [
-        "IMU姿勢推定を主目標に、自己位置推定への発展を検討",
-        "IMU・カメラ診断用の複数のPlatformIOビルド環境",
-        "CPU、RAM、PSRAM、遅延などの資源面も評価対象",
-        "遅延・欠損した視覚観測やゲージ射影をホスト回帰で検証",
-        "他のアプリケーションから再利用できるモジュールを目指す"
+        "IMU姿勢推定を直近の主目標にしている",
+        "カメラ診断や追跡方式を個別に比較できる",
+        "PSRAM共有プールや独立タスクを検証する構成",
+        "3D回転射影と時刻付き姿勢履歴のホスト回帰テストがある",
+        "CPU・メモリ・遅延・カメラ利用余力も評価対象"
       ],
       "technologies": [
         "C++",
-        "JavaScript",
-        "Python",
-        "AtomS3R-CAM",
         "ESP32-S3",
+        "AtomS3R-CAM",
         "PlatformIO",
         "Arduino",
+        "M5Unified",
+        "M5GFX",
         "PSRAM"
       ],
       "categories": [
         "組み込み",
-        "状態推定",
-        "ロボティクス",
-        "研究開発"
+        "姿勢推定",
+        "コンピュータビジョン",
+        "研究・試作"
       ],
       "status": "実験",
       "confidence": "high",
       "summaryStyleVersion": "keeper-spoken-v5-individual-closing",
       "sourceRepositoryId": 1504432138,
-      "sourcePushedAt": "2026-12-24T06:18:24Z",
+      "sourcePushedAt": "2026-12-24T18:22:42Z",
       "sourceDefaultBranch": "main",
       "sourceMetadata": {
         "repositoryId": 1504432138,
         "name": "atoms3r-cam-state-estimation",
-        "pushedAt": "2026-12-24T06:18:24Z",
+        "pushedAt": "2026-12-24T18:22:42Z",
         "description": "",
         "topics": [],
         "homepage": "",
@@ -6124,8 +6125,8 @@
         "fork": false,
         "language": "C++"
       },
-      "sourceFingerprint": "7efa5f056464c507a5f7e37d1632d18fca99efeab31e466c5cb826bec64a9d0f",
-      "generatedAt": "2026-12-24T06:23:32.798Z"
+      "sourceFingerprint": "36bb4b99381b7f506bef83c110ddfad96cea49dfc282d8781bd18c499cd9d879",
+      "generatedAt": "2026-12-24T18:57:01.005Z"
     }
   },
   "repositoryCount": 124
